@@ -475,7 +475,7 @@
         status.className = "wms-unit-xlsx-status success";
         status.textContent =
           result.count + " unit valid sudah dimasukkan ke daftar Unit Identification. " +
-          "Periksa kembali item, lokasi, tanggal, biaya, garansi, kondisi, dan reason. " +
+          "Pilihan Item dikunci agar hasil validasi tidak berubah. Periksa lokasi, tanggal, biaya, garansi, kondisi, dan reason. " +
           "Data belum tersimpan sampai tombol Receive & Register Units ditekan.";
       }
     } catch (error) {
