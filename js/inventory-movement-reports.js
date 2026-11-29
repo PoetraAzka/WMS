@@ -40,7 +40,7 @@
     $("imr-refresh").addEventListener("click", load);
     $("imr-apply").addEventListener("click", function () { state.page = 0; load(); });
     $("imr-reset").addEventListener("click", function () {
-      $("imr-from").value = dateOffset(29); $("imr-to").value = today(); $("imr-type").value = ""; $("imr-item").value = ""; $("imr-location").value = ""; $("imr-search").value = ""; state.page = 0; load();
+      $("imr-from").value = dateOffset(29); $("imr-to").value = today(); $("imr-type").value = ""; $("imr-item").value = ""; $("imr-location").value = ""; $("imr-status").value = ""; $("imr-search").value = ""; state.page = 0; load();
     });
     $("imr-prev").addEventListener("click", function () { if (state.page > 0) { state.page--; load(); } });
     $("imr-next").addEventListener("click", function () { state.page++; load(); });
@@ -64,7 +64,7 @@
       const params = {
         p_from_date: $("imr-from").value || null, p_to_date: $("imr-to").value || null,
         p_transaction_type: $("imr-type").value, p_item_id: $("imr-item").value,
-        p_location_id: $("imr-location").value, p_stock_status: "",
+        p_location_id: $("imr-location").value, p_stock_status: $("imr-status").value,
         p_search: $("imr-search").value.trim(), p_limit: state.limit, p_offset: state.page * state.limit
       };
       const data = await rpc("wms_get_inventory_movement_report", params);
