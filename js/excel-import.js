@@ -547,6 +547,7 @@
       };
     });
 
+    let completed = false;
     try {
       const response = await auth.client.rpc("wms_import_persons", { p_rows: payload });
       if (response.error) {
@@ -571,6 +572,7 @@
         .concat(Array.isArray(result.errors) ? result.errors : []);
 
       showImportResult(result, invalidCount);
+      completed = true;
 
       const reloadButton = document.getElementById("master-reload");
       if (reloadButton) reloadButton.click();
@@ -580,8 +582,8 @@
       state.isBusy = false;
       setCloseButtonsDisabled(false);
       if (importButton) {
-        importButton.disabled = true;
-        importButton.textContent = "Import Selesai";
+        importButton.disabled = completed || state.validRows.length === 0;
+        importButton.textContent = completed ? "Import Selesai" : "Coba Import Lagi";
       }
     }
   }
