@@ -3994,7 +3994,16 @@
                 <label class="wms-asset-field full"><span>Receiving Reason *</span><input type="text" id="asset-receive-reason" maxlength="250" required value="Penerimaan unit dari Gudang Pusat"></label>
                 <label class="wms-asset-field full"><span>Notes</span><textarea id="asset-receive-notes" rows="2" maxlength="1000" placeholder="Catatan penerimaan..."></textarea></label>
               </div>
-              <div class="wms-asset-unit-entry-head"><div><h3>Unit Identification</h3><p id="asset-serial-hint">Serial Number mengikuti aturan Serial Required pada Item Master.</p></div><button type="button" class="wms-asset-btn secondary small" id="asset-add-unit-row">＋ Add Unit</button></div>
+              <div class="wms-asset-unit-entry-head wms-asset-unit-entry-import-head">
+                <div><h3>Unit Identification</h3><p id="asset-serial-hint">Serial Number mengikuti aturan Serial Required pada Item Master.</p></div>
+                <div class="wms-asset-unit-entry-actions">
+                  <button type="button" class="wms-asset-btn secondary small" id="asset-unit-import-template">↓ Template Excel</button>
+                  <button type="button" class="wms-asset-btn secondary small" id="asset-unit-import-open">↑ Import Excel</button>
+                  <input type="file" id="asset-unit-import-file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+                  <button type="button" class="wms-asset-btn secondary small" id="asset-add-unit-row">＋ Add Unit</button>
+                </div>
+              </div>
+              <div id="asset-unit-import-preview" class="wms-unit-xlsx-preview" hidden></div>
               <div id="asset-receive-rows" class="wms-asset-unit-entry-list"></div>
               <div class="wms-asset-modal-actions"><button type="button" class="wms-asset-btn secondary" data-asset-close="receive">Cancel</button><button type="submit" class="wms-asset-btn primary" id="asset-receive-submit">Receive &amp; Register Units</button></div>
             </form>
@@ -5343,6 +5352,64 @@
   /* =========================================================
      19. DEBUG INFORMATION
   ========================================================= */
+
+  // Bridge used by the XLSX importer to stage rows in the existing Receive Units form.
+  // This bridge only prepares the form; it does not write to the database.
+  window.WMS_ASSET_IMPORT_BRIDGE = {
+    getContext: function () {
+      const select = document.getElementById("asset-receive-item");
+      const itemId = select ? String(select.value || "") : "";
+      const items = assetUiState.catalog && Array.isArray(assetUiState.catalog.items)
+        ? assetUiState.catalog.items : [];
+      const item = items.find(function (entry) {
+        return String(entry.item_id || "") === itemId;
+      }) || null;
+
+      return {
+        catalogLoaded: Boolean(assetUiState.catalog),
+        itemId: itemId,
+        item: item ? {
+          item_id: item.item_id,
+          item_code: item.item_code,
+          item_name: item.item_name,
+          serial_required: item.serial_required === true
+        } : null,
+        units: assetUiState.catalog && Array.isArray(assetUiState.catalog.units)
+          ? assetUiState.catalog.units.map(function (unit) {
+              return {
+                item_id: unit.item_id,
+                serial_number: unit.serial_number,
+                asset_tag: unit.asset_tag
+              };
+            }) : [],
+        receivingRowsCount: assetUiState.receivingRows.length,
+        isReceiving: assetUiState.isReceiving
+      };
+    },
+    applyRows: function (rows) {
+      if (assetUiState.isReceiving) {
+        throw new Error("Receiving sedang diproses. Tunggu sampai proses selesai.");
+      }
+      if (!Array.isArray(rows) || rows.length < 1 || rows.length > 100) {
+        throw new Error("Daftar import harus berisi 1 sampai 100 unit.");
+      }
+      const select = document.getElementById("asset-receive-item");
+      if (!select || !select.value) {
+        throw new Error("Pilih Item terlebih dahulu pada form Receiving.");
+      }
+      assetUiState.receivingRows = rows.map(function (row) {
+        return {
+          id: assetUiState.nextReceivingRowId++,
+          serial_number: String(row.serial_number || "").trim(),
+          asset_tag: String(row.asset_tag || "").trim(),
+          notes: String(row.notes || "").trim()
+        };
+      });
+      renderAssetReceivingRows();
+      updateAssetSerialRequirement();
+      return { count: assetUiState.receivingRows.length, item_id: select.value };
+    }
+  };
 
   window.WMS_DEBUG = {
 
