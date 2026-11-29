@@ -206,7 +206,7 @@
     const itemIdsAtLocation = location === "ALL" ? null : new Set(state.data.balances.filter(function (b) {
       return String(b.location_id) === location;
     }).map(function (b) { return String(b.item_id); }));
-    return computedItems().filter(function (r) {
+    return computedItems(location).filter(function (r) {
       const item = r.item;
       const text = [item.item_code, item.item_name, item.category_name].join(" ").toLowerCase();
       if (query && !text.includes(query)) return false;
