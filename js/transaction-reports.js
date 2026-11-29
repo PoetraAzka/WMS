@@ -12,7 +12,7 @@
 
   function init() {
     const root = $("page-content"); if (!root) return;
-    state.page = 0; state.report = null;
+    state.page = 0; state.report = null; state.catalogLoaded = false;
     root.innerHTML =
       '<section class="wms-tr-page">' +
       '<header class="wms-tr-heading"><div><div class="wms-tr-eyebrow">REPORTING · TRANSACTIONS</div><h1>Transaction Reports</h1><p>Riwayat dokumen transaksi, status, item, kuantitas, dan lokasi. Mencakup Draft maupun transaksi Posted.</p></div><div class="wms-tr-actions"><button type="button" class="wms-tr-button" id="tr-back">← Inventory Reports</button><button type="button" class="wms-tr-button primary" id="tr-refresh">↻ Refresh Report</button></div></header>' +
