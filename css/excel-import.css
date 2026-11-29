@@ -307,3 +307,33 @@
     min-width: 820px;
   }
 }
+
+/* Asset Unit XLSX staging controls */
+.wms-asset-unit-entry-import-head { align-items:center; flex-wrap:wrap; gap:12px; }
+.wms-asset-unit-entry-actions { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:7px; }
+.wms-unit-xlsx-preview { margin:12px 0 15px; padding:13px; border:1px solid #dbe3ee; border-radius:10px; background:#f8fafc; color:#334155; }
+.wms-unit-xlsx-preview[hidden] { display:none !important; }
+.wms-unit-xlsx-preview-head { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
+.wms-unit-xlsx-preview-head strong { color:#172033; font-size:12px; }
+.wms-unit-xlsx-preview-head p { margin:4px 0 0; color:#64748b; font-size:11px; line-height:1.5; }
+.wms-unit-xlsx-preview-actions { display:flex; align-items:center; flex-wrap:wrap; gap:7px; }
+.wms-unit-xlsx-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:10px 0; }
+.wms-unit-xlsx-summary > div { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 11px; border:1px solid #e2e8f0; border-radius:8px; background:#fff; color:#64748b; font-size:10px; }
+.wms-unit-xlsx-summary strong { color:#172033; font-size:16px; }
+.wms-unit-xlsx-summary .valid strong { color:#15803d; }
+.wms-unit-xlsx-summary .invalid strong { color:#b91c1c; }
+.wms-unit-xlsx-table-wrap { max-height:250px; overflow:auto; border:1px solid #e2e8f0; border-radius:8px; background:#fff; }
+.wms-unit-xlsx-table { width:100%; min-width:640px; border-collapse:collapse; font-size:10px; text-align:left; }
+.wms-unit-xlsx-table th,.wms-unit-xlsx-table td { padding:8px 9px; border-bottom:1px solid #e8edf3; vertical-align:top; }
+.wms-unit-xlsx-table th { position:sticky; top:0; z-index:1; background:#f1f5f9; color:#475569; white-space:nowrap; }
+.wms-unit-xlsx-table td { max-width:220px; overflow-wrap:anywhere; color:#334155; }
+.wms-unit-xlsx-cell-valid { color:#15803d !important; }
+.wms-unit-xlsx-cell-invalid { min-width:190px; color:#b91c1c !important; }
+.wms-unit-xlsx-status { margin-top:9px; padding:9px 11px; border:1px solid #dbe3ee; border-radius:7px; background:#fff; color:#475569; font-size:11px; line-height:1.5; }
+.wms-unit-xlsx-status.success { border-color:#bbf7d0; background:#f0fdf4; color:#166534; }
+.wms-unit-xlsx-status.warning { border-color:#fde68a; background:#fffbeb; color:#92400e; }
+.wms-unit-xlsx-status.error { border-color:#fecaca; background:#fef2f2; color:#991b1b; }
+@media (max-width:700px) {
+  .wms-asset-unit-entry-actions { justify-content:flex-start; width:100%; }
+  .wms-unit-xlsx-summary { grid-template-columns:1fr; }
+}
