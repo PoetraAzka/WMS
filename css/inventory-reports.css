@@ -2,7 +2,7 @@
 .wms-ir-page *{box-sizing:border-box}
 .wms-ir-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 20px}
 .wms-ir-eyebrow{font:700 9px "JetBrains Mono",monospace;letter-spacing:.16em;color:#6257ee;margin-bottom:7px}
-.wms-ir-heading h1{font-size:25px;line-height:1.2;margin:0;font-weight:800;letter-spacing:-.03em}
+.wms-ir-heading-actions{display:flex;align-items:center;gap:8px}.wms-ir-heading h1{font-size:25px;line-height:1.2;margin:0;font-weight:800;letter-spacing:-.03em}
 .wms-ir-heading p,.wms-ir-panel-head p{margin:6px 0 0;color:var(--ir-muted);font-size:11px;line-height:1.55}
 .wms-ir-button{border:1px solid var(--ir-line);border-radius:8px;padding:10px 14px;background:#fff;color:var(--ir-text);font:700 11px Manrope,Arial,sans-serif;cursor:pointer;white-space:nowrap}
 .wms-ir-button.primary{background:#5548e8;border-color:#5548e8;color:#fff}
@@ -41,4 +41,4 @@
 .wms-ir-table .health.zero{background:#fff0f0;color:#bd3434}.wms-ir-table .health.low{background:#fff5df;color:#a36b12}
 .wms-ir-footnote{padding:12px 18px;color:var(--ir-muted);font-size:9px;line-height:1.6;background:#fbfcfe}
 @media(max-width:900px){.wms-ir-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.wms-ir-heading{align-items:flex-start}}
-@media(max-width:600px){.wms-ir-page{padding:18px 12px 30px}.wms-ir-heading{flex-direction:column;align-items:stretch}.wms-ir-heading .wms-ir-button{width:100%}.wms-ir-kpis{gap:8px}.wms-ir-kpis article{padding:13px}.wms-ir-kpis strong{font-size:20px}.wms-ir-filters>*{flex:1 1 100%;width:100%}.wms-ir-panel-head{padding:14px}.wms-ir-tabs{padding-left:10px;padding-right:10px}}
+@media(max-width:600px){.wms-ir-heading-actions{width:100%}.wms-ir-heading-actions button{flex:1}.wms-ir-page{padding:18px 12px 30px}.wms-ir-heading{flex-direction:column;align-items:stretch}.wms-ir-heading .wms-ir-button{width:100%}.wms-ir-kpis{gap:8px}.wms-ir-kpis article{padding:13px}.wms-ir-kpis strong{font-size:20px}.wms-ir-filters>*{flex:1 1 100%;width:100%}.wms-ir-panel-head{padding:14px}.wms-ir-tabs{padding-left:10px;padding-right:10px}}
