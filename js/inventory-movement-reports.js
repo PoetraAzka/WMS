@@ -33,8 +33,8 @@
         '<article><span>Individual Units Moved</span><strong id="imr-kpi-units">—</strong><small id="imr-kpi-individual">Individual movements: —</small></article></section>' +
         '<section class="wms-imr-panel"><div class="wms-imr-panel-head"><div><h2>Movement History</h2><p>Gabungan ledger kuantitas dan histori unit individual.</p></div><span class="wms-imr-readonly">READ ONLY</span></div>' +
         '<div class="wms-imr-meta"><span id="imr-count">Menunggu data...</span><span id="imr-period"></span></div>' +
-        '<div class="wms-imr-table-wrap"><table class="wms-imr-table"><thead><tr><th>Posted At</th><th>Transaction</th><th>Movement</th><th>Item / Unit</th><th>Location</th><th>Tracking</th><th class="num">Qty / Units</th><th>Stock / Unit Status</th><th>Posted By</th></tr></thead><tbody id="imr-body"><tr><td colspan="9" class="empty">Memuat laporan...</td></tr></tbody></table></div>' +
-        '<footer class="wms-imr-footer"><span id="imr-page-label">Page 1</span><div><button type="button" class="wms-imr-button" id="imr-prev" disabled>← Sebelumnya</button><button type="button" class="wms-imr-button" id="imr-next" disabled>Berikutnya →</button><button type="button" class="wms-imr-button" id="imr-export">Export CSV</button></div></footer>' +
+        '<div class="wms-imr-table-wrap"><table class="wms-imr-table" id="imr-table"><thead><tr><th>Posted At</th><th>Transaction</th><th>Movement</th><th>Item / Unit</th><th>Location</th><th>Tracking</th><th class="num">Qty / Units</th><th>Stock / Unit Status</th><th>Posted By</th></tr></thead><tbody id="imr-body"><tr><td colspan="9" class="empty">Memuat laporan...</td></tr></tbody></table></div>' +
+        '<footer class="wms-imr-footer"><span id="imr-page-label">Page 1</span><div><button type="button" class="wms-imr-button" id="imr-prev" disabled>← Sebelumnya</button><button type="button" class="wms-imr-button" id="imr-next" disabled>Berikutnya →</button><button type="button" class="wms-imr-button" id="imr-export">Export CSV</button><button type="button" class="wms-imr-button" id="imr-print">Print</button></div></footer>' +
         '<p class="wms-imr-note">Quantity Tracking dihitung dari inventory ledger. Individual Tracking dihitung sebagai unit, bukan kuantitas ledger; karena itu nilai Quantity In/Out dapat tetap 0 ketika periode hanya berisi pergerakan unit individual. Filter tanggal menggunakan waktu posting (posted_at).</p></section></section>';
 
     $("imr-back").addEventListener("click", function () { if (typeof window.initWmsInventoryReportsPage === "function") window.initWmsInventoryReportsPage(); });
@@ -46,6 +46,7 @@
     $("imr-prev").addEventListener("click", function () { if (state.page > 0) { state.page--; load(); } });
     $("imr-next").addEventListener("click", function () { state.page++; load(); });
     $("imr-export").addEventListener("click", exportCsv);
+    $("imr-print").addEventListener("click", function () { if (window.WMS_REPORT_OUTPUT) window.WMS_REPORT_OUTPUT.printTable({ tableId: "imr-table", title: "Inventory Movement Reports", subtitle: $("imr-period").textContent + " · " + $("imr-count").textContent }); });
     loadCatalog().then(load).catch(showError);
   }
   async function loadCatalog() {
