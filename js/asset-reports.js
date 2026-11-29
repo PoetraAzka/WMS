@@ -77,10 +77,10 @@
             '<div class="wms-ar-filter-actions"><button type="button" class="wms-ar-button primary" id="ar-apply">Terapkan Filter</button><button type="button" class="wms-ar-button" id="ar-reset">Reset</button></div>' +
           '</div>' +
           '<div class="wms-ar-table-meta"><span id="ar-count">0 records</span><span id="ar-updated">Menunggu data</span></div>' +
-          '<div class="wms-ar-table-wrap"><table class="wms-ar-table"><thead><tr>' +
+          '<div class="wms-ar-table-wrap"><table class="wms-ar-table" id="ar-table"><thead><tr>' +
             '<th>Unit Code</th><th>Item</th><th>Serial Number</th><th>Asset Tag</th><th>Status</th><th>Condition</th><th>Location</th><th>Custodian</th><th>Warranty</th>' +
           '</tr></thead><tbody id="ar-rows"><tr><td class="empty" colspan="9">Memuat data...</td></tr></tbody></table></div>' +
-          '<div class="wms-ar-pagination"><button type="button" class="wms-ar-button" id="ar-prev">← Previous</button><span id="ar-page-label">Page 1</span><button type="button" class="wms-ar-button" id="ar-next">Next →</button><button type="button" class="wms-ar-button" id="ar-export">Export CSV</button></div>' +
+          '<div class="wms-ar-pagination"><button type="button" class="wms-ar-button" id="ar-prev">← Previous</button><span id="ar-page-label">Page 1</span><button type="button" class="wms-ar-button" id="ar-next">Next →</button><button type="button" class="wms-ar-button" id="ar-export">Export CSV</button><button type="button" class="wms-ar-button" id="ar-print">Print</button></div>' +
           '<div class="wms-ar-footnote">Sumber: unit_register, items, locations, persons, dan unit_movements. Laporan ini menampilkan kondisi aset terkini; histori pergerakan individual tersedia pada detail Asset Management.</div>' +
         '</section>' +
         '<section class="wms-ar-breakdowns">' +
@@ -103,6 +103,7 @@
       if (state.data && (state.page + 1) * PAGE_SIZE < Number(state.data.totalRows || 0)) { state.page++; load(true); }
     });
     $("ar-export").addEventListener("click", exportCsv);
+    $("ar-print").addEventListener("click", function () { if (window.WMS_REPORT_OUTPUT) window.WMS_REPORT_OUTPUT.printTable({ tableId: "ar-table", title: "Asset Reports", subtitle: $("ar-count").textContent + " · " + $("ar-updated").textContent }); });
     load(true);
   }
 
