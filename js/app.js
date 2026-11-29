@@ -4736,6 +4736,7 @@
     if (!items.length) { showAssetToast("Belum ada Item Individual Tracking yang aktif. Periksa Item Master.", "warning"); return; }
     if (!locations.length) { showAssetToast("Belum ada lokasi yang mendukung Individual Unit Transaction.", "warning"); return; }
     populateAssetSelect("asset-receive-item", items, "item_id", function(row) { return [row.item_code, row.item_name].filter(Boolean).join(" · "); }, "-- Select Individual Item --");
+    document.getElementById("asset-receive-item").disabled = false;
     populateAssetSelect("asset-receive-location", locations, "location_id", function(row) { return [row.location_code, row.location_name].filter(Boolean).join(" · "); }, "-- Select Receiving Location --");
     populateAssetSelect("asset-receive-person", assetUiState.catalog.persons || [], "person_id", function(row) { return [row.employee_id, row.person_name, row.department_name].filter(Boolean).join(" · "); }, "-- Optional --");
     document.getElementById("asset-acquisition-date").value = getTodayIsoDate();
@@ -5421,6 +5422,7 @@
       });
       renderAssetReceivingRows();
       updateAssetSerialRequirement();
+      select.disabled = true;
       return { count: assetUiState.receivingRows.length, item_id: select.value };
     }
   };
