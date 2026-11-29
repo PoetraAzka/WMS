@@ -1,0 +1,309 @@
+.wms-xlsx-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(15, 23, 42, 0.62);
+}
+
+.wms-xlsx-backdrop[hidden],
+.wms-xlsx-import-trigger[hidden] {
+  display: none !important;
+}
+
+.wms-xlsx-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(1120px, 100%);
+  max-height: calc(100vh - 44px);
+  overflow: hidden;
+  border: 1px solid #dbe3ee;
+  border-radius: 16px;
+  background: #fff;
+  color: #172033;
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.28);
+}
+
+.wms-xlsx-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px 24px 18px;
+  border-bottom: 1px solid #e7edf4;
+}
+
+.wms-xlsx-eyebrow {
+  margin-bottom: 6px;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.wms-xlsx-header h2 {
+  margin: 0;
+  color: #162033;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.wms-xlsx-header p {
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.wms-xlsx-icon-button {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #dbe3ee;
+  border-radius: 9px;
+  background: #fff;
+  color: #475569;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.wms-xlsx-content {
+  min-height: 0;
+  overflow: auto;
+  padding: 20px 24px;
+}
+
+.wms-xlsx-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.wms-xlsx-file-label {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  padding: 0 14px;
+  border: 1px dashed #94a3b8;
+  border-radius: 8px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#wms-xlsx-file {
+  max-width: 100%;
+  color: #475569;
+  font-size: 12px;
+}
+
+.wms-xlsx-guidance {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  background: #f8fbff;
+  color: #36516f;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.wms-xlsx-status {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border: 1px solid #dbe3ee;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.wms-xlsx-status.success {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.wms-xlsx-status.warning {
+  border-color: #fde68a;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.wms-xlsx-status.error {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.wms-xlsx-status.loading {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.wms-xlsx-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.wms-xlsx-metric {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: #fff;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.wms-xlsx-metric strong {
+  color: #172033;
+  font-size: 19px;
+}
+
+.wms-xlsx-metric.is-valid strong {
+  color: #15803d;
+}
+
+.wms-xlsx-metric.is-invalid strong {
+  color: #b91c1c;
+}
+
+.wms-xlsx-preview {
+  margin-top: 16px;
+}
+
+.wms-xlsx-preview-title {
+  margin-bottom: 8px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.wms-xlsx-table-wrap {
+  max-height: 360px;
+  overflow: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+}
+
+.wms-xlsx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  text-align: left;
+}
+
+.wms-xlsx-table th,
+.wms-xlsx-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #e8edf3;
+  vertical-align: top;
+}
+
+.wms-xlsx-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f1f5f9;
+  color: #475569;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.wms-xlsx-table td {
+  max-width: 230px;
+  overflow-wrap: anywhere;
+  color: #334155;
+}
+
+.wms-xlsx-cell-valid {
+  color: #15803d !important;
+}
+
+.wms-xlsx-cell-invalid {
+  min-width: 230px;
+  color: #b91c1c !important;
+}
+
+.wms-xlsx-result {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid #dbe3ee;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12px;
+}
+
+.wms-xlsx-result p {
+  margin: 7px 0 0;
+  line-height: 1.55;
+}
+
+.wms-xlsx-warning {
+  color: #92400e;
+  font-weight: 700;
+}
+
+.wms-xlsx-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid #e7edf4;
+  background: #fff;
+}
+
+.wms-xlsx-footer button:disabled,
+.wms-xlsx-icon-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (max-width: 700px) {
+  .wms-xlsx-backdrop {
+    padding: 8px;
+  }
+
+  .wms-xlsx-dialog {
+    max-height: calc(100vh - 16px);
+    border-radius: 12px;
+  }
+
+  .wms-xlsx-header {
+    padding: 17px 16px 14px;
+  }
+
+  .wms-xlsx-header h2 {
+    font-size: 17px;
+  }
+
+  .wms-xlsx-content {
+    padding: 15px 16px;
+  }
+
+  .wms-xlsx-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .wms-xlsx-footer {
+    padding: 13px 16px;
+  }
+
+  .wms-xlsx-table {
+    min-width: 820px;
+  }
+}
