@@ -23,6 +23,7 @@
           '<label>Jenis transaksi<select id="imr-type"><option value="">Semua jenis</option><option value="RECEIVING">Receiving</option><option value="ISSUE">Issue</option><option value="RETURN">Return</option><option value="TRANSFER">Transfer</option><option value="ADJUSTMENT">Adjustment</option></select></label>' +
           '<label>Item<select id="imr-item"><option value="">Semua item</option></select></label>' +
           '<label>Lokasi<select id="imr-location"><option value="">Semua lokasi</option></select></label>' +
+          '<label>Status stok<select id="imr-status"><option value="">Semua status</option><option value="AVAILABLE">Available</option><option value="RESERVED">Reserved</option><option value="QUARANTINE">Quarantine</option><option value="IN_TRANSIT">In Transit</option></select></label>' +
           '<label class="imr-search">Pencarian<input id="imr-search" type="search" placeholder="No. transaksi, item, serial, movement..." autocomplete="off"></label>' +
           '<div class="wms-imr-filter-actions"><button type="button" class="wms-imr-button primary" id="imr-apply">Terapkan Filter</button><button type="button" class="wms-imr-button" id="imr-reset">Reset</button></div>' +
         '</div></section>' +
