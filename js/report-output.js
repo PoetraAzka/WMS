@@ -23,6 +23,7 @@
   }
 
   function cleanCell(cell) {
+    if (!cell) return "";
     const clone = cell.cloneNode(true);
     clone.querySelectorAll("button, input, select, textarea").forEach(function (node) { node.remove(); });
     return (clone.innerText || clone.textContent || "").replace(/\s+/g, " ").trim();
