@@ -40,7 +40,7 @@
             <h1>Inventory Reports</h1>
             <p>Laporan posisi persediaan berdasarkan item, kategori, lokasi, dan status stok. Data bersifat read-only.</p>
           </div>
-          <div class="wms-ir-heading-actions"><button type="button" class="wms-ir-button" id="ir-movement">↗ Movement History</button><button type="button" class="wms-ir-button" id="ir-assets">▧ Asset Reports</button><button type="button" class="wms-ir-button" id="ir-transactions">⇄ Transaction Reports</button><button type="button" class="wms-ir-button primary" id="ir-refresh">↻ Refresh Report</button></div>
+          <div class="wms-ir-heading-actions"><button type="button" class="wms-ir-button" id="ir-movement">↗ Movement History</button><button type="button" class="wms-ir-button" id="ir-assets">▧ Asset Reports</button><button type="button" class="wms-ir-button" id="ir-transactions">⇄ Transaction Reports</button><button type="button" class="wms-ir-button" id="ir-export">Export CSV</button><button type="button" class="wms-ir-button" id="ir-print">Print</button><button type="button" class="wms-ir-button primary" id="ir-refresh">↻ Refresh Report</button></div>
         </div>
         <div class="wms-ir-alert hidden" id="ir-error" role="alert"></div>
         <div class="wms-ir-loading" id="ir-loading">Mengambil data inventory...</div>
@@ -72,12 +72,14 @@
             <button type="button" data-ir-tab="low">Low / Zero Stock</button>
           </div>
           <div class="wms-ir-table-meta"><span id="ir-row-count">0 records</span><span id="ir-as-of">Menunggu data</span></div>
-          <div class="wms-ir-table-wrap"><table class="wms-ir-table"><thead id="ir-thead"></thead><tbody id="ir-tbody"><tr><td class="empty" colspan="8">Memuat data...</td></tr></tbody></table></div>
+          <div class="wms-ir-table-wrap"><table class="wms-ir-table" id="ir-table"><thead id="ir-thead"></thead><tbody id="ir-tbody"><tr><td class="empty" colspan="8">Memuat data...</td></tr></tbody></table></div>
           <div class="wms-ir-footnote">Sumber data: inventory_balance dan master items. Saldo nol tidak disimpan sebagai baris balance; item aktif tetap ditampilkan pada Stock Summary dan Low / Zero Stock. Laporan ini menunjukkan posisi stok terkini, bukan histori saldo.</div>
         </section>
       </section>`;
     state.tab = "summary";
     el("ir-refresh").addEventListener("click", load);
+    el("ir-export").addEventListener("click", function () { if (window.WMS_REPORT_OUTPUT) window.WMS_REPORT_OUTPUT.exportTable({ tableId: "ir-table", title: "Inventory Reports - " + el("ir-report-caption").textContent, filename: "inventory-report-" + state.tab }); });
+    el("ir-print").addEventListener("click", function () { if (window.WMS_REPORT_OUTPUT) window.WMS_REPORT_OUTPUT.printTable({ tableId: "ir-table", title: "Inventory Reports - " + el("ir-report-caption").textContent, subtitle: el("ir-as-of").textContent }); });
     el("ir-transactions").addEventListener("click", function () {
       if (typeof window.initWmsTransactionReportsPage === "function") window.initWmsTransactionReportsPage();
       else { const content = el("page-content"); if (content) content.innerHTML = '<div class="error-banner">Transaction Reports controller tidak berhasil dimuat.</div>'; }
