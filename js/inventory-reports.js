@@ -40,7 +40,7 @@
             <h1>Inventory Reports</h1>
             <p>Laporan posisi persediaan berdasarkan item, kategori, lokasi, dan status stok. Data bersifat read-only.</p>
           </div>
-          <div class="wms-ir-heading-actions"><button type="button" class="wms-ir-button" id="ir-movement">↗ Movement History</button><button type="button" class="wms-ir-button primary" id="ir-refresh">↻ Refresh Report</button></div>
+          <div class="wms-ir-heading-actions"><button type="button" class="wms-ir-button" id="ir-movement">↗ Movement History</button><button type="button" class="wms-ir-button" id="ir-assets">▧ Asset Reports</button><button type="button" class="wms-ir-button primary" id="ir-refresh">↻ Refresh Report</button></div>
         </div>
         <div class="wms-ir-alert hidden" id="ir-error" role="alert"></div>
         <div class="wms-ir-loading" id="ir-loading">Mengambil data inventory...</div>
@@ -78,6 +78,10 @@
       </section>`;
     state.tab = "summary";
     el("ir-refresh").addEventListener("click", load);
+    el("ir-assets").addEventListener("click", function () {
+      if (typeof window.initWmsAssetReportsPage === "function") window.initWmsAssetReportsPage();
+      else { const content = el("page-content"); if (content) content.innerHTML = '<div class="error-banner">Asset Reports controller tidak berhasil dimuat.</div>'; }
+    });
     el("ir-movement").addEventListener("click", function () {
       if (typeof window.initWmsInventoryMovementReportsPage === "function") window.initWmsInventoryMovementReportsPage();
       else { const content = el("page-content"); if (content) content.innerHTML = '<div class="error-banner">Inventory Movement Reports controller tidak berhasil dimuat.</div>'; }
