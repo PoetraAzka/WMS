@@ -80,9 +80,7 @@
       const workbook = XLSX.utils.book_new();
 
       const unitSheet = XLSX.utils.aoa_to_sheet([
-        ["Serial Number", "Asset Tag", "Notes"],
-        ["SN-EXAMPLE-001", "AST-EXAMPLE-001", "Contoh unit pertama"],
-        ["SN-EXAMPLE-002", "AST-EXAMPLE-002", "Contoh unit kedua"]
+        ["Serial Number", "Asset Tag", "Notes"]
       ]);
       unitSheet["!cols"] = [
         { wch: 28 },
@@ -447,7 +445,7 @@
         throw new Error("Item pada form berubah setelah file dibaca. Upload ulang file agar validasi sesuai Item yang dipilih.");
       }
 
-      if (context.receivingRowsCount > 0) {
+      if (context.receivingRowsHaveData) {
         const confirmed = window.confirm(
           "Daftar unit yang sudah ada pada form akan diganti dengan " +
           state.validRows.length + " unit valid dari Excel. Lanjutkan?"
