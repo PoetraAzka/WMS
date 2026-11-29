@@ -511,6 +511,20 @@
     }
 
 
+    // Inventory Reports.
+    if (page === "reports") {
+
+      if (typeof window.initWmsInventoryReportsPage === "function") {
+        window.initWmsInventoryReportsPage();
+      } else {
+        renderModuleError("Inventory Reports controller tidak berhasil dimuat.");
+      }
+
+      return;
+
+    }
+
+
     // Inventory Transactions.
     if (page === "transactions") {
 
