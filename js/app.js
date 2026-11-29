@@ -4748,6 +4748,13 @@
     document.getElementById("asset-receive-error").classList.add("hidden");
     assetUiState.receivingRows = [];
     assetUiState.nextReceivingRowId = 1;
+    const importPreview = document.getElementById("asset-unit-import-preview");
+    if (importPreview) {
+      importPreview.replaceChildren();
+      importPreview.hidden = true;
+    }
+    const importFileInput = document.getElementById("asset-unit-import-file");
+    if (importFileInput) importFileInput.value = "";
     addAssetReceivingRow();
     updateAssetSerialRequirement();
     document.getElementById("asset-receive-modal").classList.remove("hidden");
@@ -5383,6 +5390,13 @@
               };
             }) : [],
         receivingRowsCount: assetUiState.receivingRows.length,
+        receivingRowsHaveData: assetUiState.receivingRows.some(function (row) {
+          return Boolean(
+            String(row.serial_number || "").trim() ||
+            String(row.asset_tag || "").trim() ||
+            String(row.notes || "").trim()
+          );
+        }),
         isReceiving: assetUiState.isReceiving
       };
     },
