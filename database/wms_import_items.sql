@@ -136,10 +136,17 @@ BEGIN
             IF v_ref_count > 1 THEN
                 RAISE EXCEPTION 'Category Code "%" ambigu karena lebih dari satu variasi huruf ditemukan.', v_category_code;
             END IF;
-            SELECT category_id INTO v_category_id
-            FROM public.categories
-            WHERE upper(trim(category_code)) = upper(v_category_code)
-              AND is_active = TRUE
+            SELECT c.category_id INTO v_category_id
+            FROM public.categories c
+            WHERE upper(trim(c.category_code)) = upper(v_category_code)
+              AND (
+                  c.is_active = TRUE
+                  OR EXISTS (
+                      SELECT 1 FROM public.items i
+                      WHERE upper(trim(i.item_code)) = upper(v_code)
+                        AND i.category_id = c.category_id
+                  )
+              )
             LIMIT 1;
             IF v_category_id IS NULL THEN
                 RAISE EXCEPTION 'Category Code "%" tidak ditemukan atau tidak aktif.', v_category_code;
@@ -151,10 +158,17 @@ BEGIN
             IF v_ref_count > 1 THEN
                 RAISE EXCEPTION 'Base UOM Code "%" ambigu karena lebih dari satu variasi huruf ditemukan.', v_uom_code;
             END IF;
-            SELECT uom_id INTO v_uom_id
-            FROM public.uom
-            WHERE upper(trim(uom_code)) = upper(v_uom_code)
-              AND is_active = TRUE
+            SELECT u.uom_id INTO v_uom_id
+            FROM public.uom u
+            WHERE upper(trim(u.uom_code)) = upper(v_uom_code)
+              AND (
+                  u.is_active = TRUE
+                  OR EXISTS (
+                      SELECT 1 FROM public.items i
+                      WHERE upper(trim(i.item_code)) = upper(v_code)
+                        AND i.base_uom_id = u.uom_id
+                  )
+              )
             LIMIT 1;
             IF v_uom_id IS NULL THEN
                 RAISE EXCEPTION 'Base UOM Code "%" tidak ditemukan atau tidak aktif.', v_uom_code;
