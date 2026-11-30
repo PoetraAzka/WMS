@@ -39,6 +39,7 @@ DECLARE
     v_errors JSONB := '[]'::JSONB;
     v_duplicate_count INTEGER;
     v_ref_count INTEGER;
+    v_match_count INTEGER;
 BEGIN
     PERFORM public.wms_require_admin();
 
@@ -157,6 +158,13 @@ BEGIN
             LIMIT 1;
             IF v_uom_id IS NULL THEN
                 RAISE EXCEPTION 'Base UOM Code "%" tidak ditemukan atau tidak aktif.', v_uom_code;
+            END IF;
+
+            SELECT COUNT(*) INTO v_match_count
+            FROM public.items
+            WHERE upper(trim(item_code)) = upper(v_code);
+            IF v_match_count > 1 THEN
+                RAISE EXCEPTION 'Item Code "%" ambigu karena terdapat lebih dari satu variasi huruf di database.', v_code;
             END IF;
 
             SELECT * INTO v_existing
