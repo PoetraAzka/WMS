@@ -209,16 +209,42 @@
         throw new Error("Referensi Categories dan UOM belum tersedia. Tutup lalu buka kembali Import Items.");
       }
       const workbook = XLSX.utils.book_new();
-      const itemSheet = XLSX.utils.aoa_to_sheet([[
+      const categoryById = new Map(state.categories.map(function (row) {
+        return [String(row.category_id || ""), row];
+      }));
+      const uomById = new Map(state.uoms.map(function (row) {
+        return [String(row.uom_id || ""), row];
+      }));
+      const itemRows = [[
         "Action", "Item Code", "Item Name", "Category Code", "Item Type",
         "Base UOM Code", "Brand", "Specification", "Minimum Stock",
         "Reorder Quantity", "Serial Required"
-      ]]);
+      ]];
+
+      state.items.forEach(function (item) {
+        const category = categoryById.get(String(item.category_id || "")) || {};
+        const uom = uomById.get(String(item.base_uom_id || "")) || {};
+        itemRows.push([
+          "AUTO",
+          String(item.item_code || ""),
+          String(item.item_name || ""),
+          String(item.category_code || category.category_code || ""),
+          String(item.item_type || ""),
+          String(item.base_uom_code || uom.uom_code || ""),
+          String(item.brand || ""),
+          String(item.specification || ""),
+          item.minimum_stock == null ? 0 : item.minimum_stock,
+          item.reorder_quantity == null ? 0 : item.reorder_quantity,
+          item.serial_required === true ? "TRUE" : "FALSE"
+        ]);
+      });
+
+      const itemSheet = XLSX.utils.aoa_to_sheet(itemRows);
       itemSheet["!cols"] = [
         { wch: 14 }, { wch: 20 }, { wch: 30 }, { wch: 20 }, { wch: 22 },
         { wch: 18 }, { wch: 22 }, { wch: 42 }, { wch: 16 }, { wch: 18 }, { wch: 18 }
       ];
-      itemSheet["!autofilter"] = { ref: "A1:K1" };
+      itemSheet["!autofilter"] = { ref: "A1:K" + itemRows.length };
       XLSX.utils.book_append_sheet(workbook, itemSheet, "Items");
 
       const instructions = XLSX.utils.aoa_to_sheet([
@@ -259,7 +285,7 @@
       reference["!cols"] = [{ wch: 24 }, { wch: 38 }, { wch: 16 }];
       XLSX.utils.book_append_sheet(workbook, reference, "Referensi");
       XLSX.writeFile(workbook, "Template_Import_Update_Items_WMS.xlsx", { compression: true });
-      setStatus("Template berhasil dibuat. Sheet Referensi berisi Category Code dan UOM Code yang tersedia.", "success");
+      setStatus("Template berhasil dibuat dengan " + state.items.length + " data Items dari database. Setiap baris existing menggunakan Action AUTO; sheet Referensi berisi Category Code dan UOM Code.", "success");
     } catch (error) {
       setStatus(error.message || "Template gagal dibuat.", "error");
     }
