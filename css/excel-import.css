@@ -337,3 +337,8 @@
   .wms-asset-unit-entry-actions { justify-content:flex-start; width:100%; }
   .wms-unit-xlsx-summary { grid-template-columns:1fr; }
 }
+
+
+/* Items Excel import preview */
+#wms-item-import-modal .wms-xlsx-table { min-width: 980px; }
+#wms-item-import-modal .wms-xlsx-guidance { line-height: 1.65; }
