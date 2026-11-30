@@ -38,6 +38,7 @@ DECLARE
     v_successes JSONB := '[]'::JSONB;
     v_errors JSONB := '[]'::JSONB;
     v_duplicate_count INTEGER;
+    v_ref_count INTEGER;
 BEGIN
     PERFORM public.wms_require_admin();
 
@@ -128,6 +129,12 @@ BEGIN
                 RAISE EXCEPTION 'Item Code duplikat di dalam file Excel.';
             END IF;
 
+            SELECT COUNT(*) INTO v_ref_count
+            FROM public.categories
+            WHERE upper(trim(category_code)) = upper(v_category_code);
+            IF v_ref_count > 1 THEN
+                RAISE EXCEPTION 'Category Code "%" ambigu karena lebih dari satu variasi huruf ditemukan.', v_category_code;
+            END IF;
             SELECT category_id INTO v_category_id
             FROM public.categories
             WHERE upper(trim(category_code)) = upper(v_category_code)
@@ -137,6 +144,12 @@ BEGIN
                 RAISE EXCEPTION 'Category Code "%" tidak ditemukan atau tidak aktif.', v_category_code;
             END IF;
 
+            SELECT COUNT(*) INTO v_ref_count
+            FROM public.uom
+            WHERE upper(trim(uom_code)) = upper(v_uom_code);
+            IF v_ref_count > 1 THEN
+                RAISE EXCEPTION 'Base UOM Code "%" ambigu karena lebih dari satu variasi huruf ditemukan.', v_uom_code;
+            END IF;
             SELECT uom_id INTO v_uom_id
             FROM public.uom
             WHERE upper(trim(uom_code)) = upper(v_uom_code)
