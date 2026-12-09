@@ -3875,6 +3875,7 @@
   const quickIssueUiState = {
     catalog: null,
     selectedItemId: "",
+    selectedBalanceIndex: "",
     cart: [],
     requestId: 0,
     loading: false,
@@ -3898,7 +3899,7 @@
           <div>
             <div class="wms-qi-eyebrow">FAST INVENTORY OPERATIONS</div>
             <h1>Quick Issue</h1>
-            <p>Pengeluaran barang Quantity tanpa Serial Number. Scan QR item, pilih lokasi stok, masukkan jumlah, lalu posting.</p>
+            <p>Alur kasir: scan item, masukkan jumlah, tekan Enter. Ulangi untuk item berikutnya, lalu simpan dan posting.</p>
           </div>
           <button type="button" class="wms-qi-button secondary" id="qi-back">← Inventory Transactions</button>
         </div>
@@ -3911,62 +3912,49 @@
             <section class="wms-qi-panel">
               <div class="wms-qi-panel-head">
                 <div>
-                  <h2>Scan Item</h2>
-                  <p>QR berisi Item Code, contoh ITM-0001. Scanner HID akan mengirim kode saat tombol Enter diterima.</p>
+                  <h2>Scan Barang</h2>
+                  <p>Scan QR Item Code (contoh ITM-0001), atau ketik kode lalu tekan Enter.</p>
                 </div>
-                <span class="wms-qi-tag">ITEM QR</span>
+                <span class="wms-qi-tag">SCAN → QTY → ENTER</span>
               </div>
               <form id="qi-scan-form" class="wms-qi-scan-form" autocomplete="off">
-                <input id="qi-scan-input" type="text" placeholder="Scan QR atau ketik Item Code..." autocomplete="off" autocapitalize="off" spellcheck="false">
-                <button type="submit" class="wms-qi-button primary" id="qi-scan-submit">Find Item</button>
+                <input id="qi-scan-input" type="text" placeholder="Scan barcode / QR item di sini..." autocomplete="off" autocapitalize="off" spellcheck="false">
+                <button type="submit" class="wms-qi-button primary" id="qi-scan-submit">Scan Item</button>
               </form>
-              <div class="wms-qi-manual-select">
-                <label for="qi-item-select">Atau pilih item secara manual</label>
-                <select id="qi-item-select">
-                  <option value="">-- Select eligible item --</option>
-                </select>
+              <div id="qi-current-item" class="wms-qi-current-item">
+                <div class="wms-qi-empty">Menunggu scan item berikutnya.</div>
               </div>
             </section>
-
             <section class="wms-qi-panel">
               <div class="wms-qi-panel-head">
-                <div>
-                  <h2 id="qi-selected-title">Available Stock by Location</h2>
-                  <p id="qi-selected-subtitle">Pilih atau scan item untuk melihat lokasi dengan stok AVAILABLE.</p>
-                </div>
+                <div><h2>Petunjuk Penggunaan</h2><p>Item yang sama akan dijumlahkan otomatis selama berasal dari lokasi yang sama.</p></div>
               </div>
-              <div id="qi-location-list" class="wms-qi-location-list">
-                <div class="wms-qi-empty">Belum ada item yang dipilih.</div>
+              <div class="wms-qi-instructions">
+                <div><b>1</b><span>Scan QR / masukkan Item Code.</span></div>
+                <div><b>2</b><span>Pilih lokasi jika stok tersedia di lebih dari satu lokasi.</span></div>
+                <div><b>3</b><span>Masukkan jumlah lalu tekan Enter untuk menambahkan ke cart.</span></div>
+                <div><b>4</b><span>Ulangi scan item lain. Jika item dan lokasi sama discan lagi, jumlah akan ditambahkan.</span></div>
               </div>
             </section>
           </main>
 
           <aside class="wms-qi-cart-panel">
             <div class="wms-qi-cart-head">
-              <div>
-                <div class="wms-qi-eyebrow">ISSUE CART</div>
-                <h2>Goods to Issue</h2>
-              </div>
+              <div><div class="wms-qi-eyebrow">ISSUE CART</div><h2>Goods to Issue</h2></div>
               <span id="qi-cart-count" class="wms-qi-cart-count">0</span>
             </div>
-            <div id="qi-cart-list" class="wms-qi-cart-list">
-              <div class="wms-qi-empty">Belum ada barang di dalam cart.</div>
-            </div>
+            <div id="qi-cart-list" class="wms-qi-cart-list"><div class="wms-qi-empty">Belum ada barang di dalam cart.</div></div>
             <div class="wms-qi-cart-summary">
               <div><span>Total Lines</span><strong id="qi-total-lines">0</strong></div>
               <div><span>Total Quantity</span><strong id="qi-total-quantity">0</strong></div>
             </div>
-            <label class="wms-qi-remark">
-              <span>Remark / Nama Penerima</span>
-              <textarea id="qi-remark" rows="3" maxlength="1000" placeholder="Nama penerima atau catatan pengeluaran..."></textarea>
-            </label>
+            <label class="wms-qi-remark"><span>Remark / Nama Penerima</span><textarea id="qi-remark" rows="3" maxlength="1000" placeholder="Nama penerima atau catatan pengeluaran..."></textarea></label>
             <button type="button" class="wms-qi-button primary checkout" id="qi-submit" disabled>Save &amp; Post Issue</button>
-            <p class="wms-qi-note">Quick Issue hanya mengurangi stok AVAILABLE. Barang dengan Serial Required atau Individual Tracking harus menggunakan transaksi reguler.</p>
+            <p class="wms-qi-note">Quick Issue hanya untuk item Quantity tanpa Serial Required dan hanya mengurangi stok AVAILABLE.</p>
           </aside>
         </div>
         <div id="wms-qi-toast-stack" class="wms-qi-toast-stack" aria-live="polite"></div>
-      </section>
-    `;
+      </section>`;
 
     bindQuickIssueEvents();
     loadQuickIssueCatalog(false);
@@ -4029,6 +4017,21 @@
       .wms-qi-button.checkout{width:100%;padding:13px}
       .wms-qi-note{margin:10px 0 0;color:var(--qi-muted);font-size:8px;line-height:1.55}
       .wms-qi-empty{padding:23px 12px;text-align:center;color:var(--qi-muted);font-size:10px}
+      .wms-qi-current-item{padding:14px 18px 18px}
+      .wms-qi-current-card{border:1px solid var(--qi-line);border-radius:10px;padding:14px;background:var(--qi-raised)}
+      .wms-qi-current-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+      .wms-qi-current-top strong{display:block;font-size:13px}
+      .wms-qi-current-top small{display:block;margin-top:5px;color:var(--qi-muted);font-size:9px}
+      .wms-qi-stock-pill{padding:5px 8px;border-radius:6px;background:#e9f8f0;color:#16734f;font:700 10px "JetBrains Mono",monospace;white-space:nowrap}
+      .wms-qi-entry-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.45fr) auto;gap:9px;align-items:end;margin-top:14px}
+      .wms-qi-entry-row label{display:block;color:var(--qi-soft);font-size:9px;font-weight:700}
+      .wms-qi-entry-row select,.wms-qi-entry-row input{display:block;width:100%;margin-top:6px;border:1px solid var(--qi-line-strong);border-radius:8px;padding:11px;background:#fff;color:var(--qi-text);font:600 11px Manrope,Arial,sans-serif;min-width:0}
+      .wms-qi-entry-row input{font:700 16px "JetBrains Mono",monospace}
+      .wms-qi-entry-row input:focus,.wms-qi-entry-row select:focus{outline:none;border-color:var(--qi-accent);box-shadow:0 0 0 3px rgba(79,70,229,.09)}
+      .wms-qi-instructions{padding:14px 18px 18px;display:grid;gap:10px}
+      .wms-qi-instructions div{display:flex;gap:10px;align-items:center;color:var(--qi-soft);font-size:10px}
+      .wms-qi-instructions b{display:grid;place-items:center;flex:0 0 22px;height:22px;border-radius:50%;background:#eeedff;color:#5145bd;font:700 10px "JetBrains Mono",monospace}
+      @media(max-width:560px){.wms-qi-entry-row{grid-template-columns:1fr 110px}.wms-qi-entry-row button{grid-column:1/-1}}
       .wms-qi-loading{max-width:1480px;margin:0 auto 12px;color:var(--qi-muted);font-size:10px}
       .wms-qi-alert{max-width:1480px;margin:0 auto 12px;padding:11px 13px;border:1px solid #f2cbd1;border-radius:8px;background:#fff2f3;color:#bd3c4d;font-size:10px;line-height:1.5}
       .wms-qi-alert.hidden{display:none}
@@ -4042,48 +4045,40 @@
   }
 
   function bindQuickIssueEvents() {
-    document.getElementById("qi-back").addEventListener("click", function() {
-      navigateTo("transactions");
-    });
+    document.getElementById("qi-back").addEventListener("click", function() { navigateTo("transactions"); });
     document.getElementById("qi-scan-form").addEventListener("submit", function(event) {
       event.preventDefault();
       handleQuickIssueScan();
     });
-    document.getElementById("qi-item-select").addEventListener("change", function() {
-      quickIssueUiState.selectedItemId = this.value;
-      renderQuickIssueSelectedItem();
+    document.getElementById("qi-current-item").addEventListener("submit", function(event) {
+      if (event.target && event.target.id === "qi-quantity-form") {
+        event.preventDefault();
+        addQuickIssueCartLine();
+      }
     });
-    document.getElementById("qi-location-list").addEventListener("click", function(event) {
-      const button = event.target.closest("[data-qi-add]");
-      if (!button) return;
-      addQuickIssueCartLine(button.dataset.qiAdd);
+    document.getElementById("qi-current-item").addEventListener("change", function(event) {
+      if (event.target && event.target.id === "qi-location-select") {
+        quickIssueUiState.selectedBalanceIndex = event.target.value;
+        renderQuickIssueSelectedItem(true);
+      }
     });
     document.getElementById("qi-cart-list").addEventListener("click", function(event) {
       const button = event.target.closest("[data-qi-remove]");
       if (!button) return;
-      quickIssueUiState.cart = quickIssueUiState.cart.filter(function(line) {
-        return line.key !== button.dataset.qiRemove;
-      });
+      quickIssueUiState.cart = quickIssueUiState.cart.filter(function(line) { return line.key !== button.dataset.qiRemove; });
       renderQuickIssueCart();
+      focusQuickIssueScan();
     });
     document.getElementById("qi-submit").addEventListener("click", saveQuickIssue);
     const scanInput = document.getElementById("qi-scan-input");
-    if (scanInput) window.setTimeout(function() { scanInput.focus(); }, 80);
+    if (scanInput) window.setTimeout(function() { scanInput.focus(); }, 100);
   }
 
   function loadQuickIssueCatalog(showToast) {
     const requestId = ++quickIssueUiState.requestId;
     const loading = document.getElementById("qi-loading");
-    const error = document.getElementById("qi-error");
-    if (loading) {
-      loading.textContent = "Memuat item dan stok AVAILABLE...";
-      loading.classList.remove("hidden");
-    }
-    if (error) {
-      error.textContent = "";
-      error.classList.add("hidden");
-    }
-
+    if (loading) { loading.textContent = "Memuat item dan stok AVAILABLE..."; loading.classList.remove("hidden"); }
+    hideQuickIssueError();
     google.script.run
       .withSuccessHandler(function(result) {
         if (currentPage !== "quick-issue" || requestId !== quickIssueUiState.requestId) return;
@@ -4093,10 +4088,12 @@
           return;
         }
         quickIssueUiState.catalog = result;
-        populateQuickIssueItemSelect();
+        quickIssueUiState.selectedItemId = "";
+        quickIssueUiState.selectedBalanceIndex = "";
         finishQuickIssueLoading();
         renderQuickIssueSelectedItem();
         renderQuickIssueCart();
+        focusQuickIssueScan();
         if (showToast) showQuickIssueToast("Data stok Quick Issue berhasil diperbarui.");
       })
       .withFailureHandler(function(errorObject) {
@@ -4112,208 +4109,141 @@
     if (loading) loading.classList.add("hidden");
   }
 
-  function populateQuickIssueItemSelect() {
-    const select = document.getElementById("qi-item-select");
-    if (!select) return;
-    const previous = quickIssueUiState.selectedItemId;
-    select.replaceChildren();
-    const placeholder = document.createElement("option");
-    placeholder.value = "";
-    placeholder.textContent = "-- Select eligible item --";
-    select.appendChild(placeholder);
-
-    const items = quickIssueUiState.catalog && Array.isArray(quickIssueUiState.catalog.items)
-      ? quickIssueUiState.catalog.items : [];
-    items.slice().sort(function(a, b) {
-      return String(a.item_code || "").localeCompare(String(b.item_code || ""));
-    }).forEach(function(item) {
-      const option = document.createElement("option");
-      option.value = item.item_id;
-      option.textContent = [item.item_code, item.item_name].filter(Boolean).join(" · ");
-      select.appendChild(option);
+  function getQuickIssueBalances(itemId) {
+    const catalog = quickIssueUiState.catalog || {};
+    return (catalog.balances || []).filter(function(balance) {
+      return String(balance.item_id) === String(itemId) &&
+        String(balance.stock_status || "").toUpperCase() === "AVAILABLE" &&
+        Number(balance.quantity_on_hand) > 0;
     });
+  }
 
-    const stillExists = items.some(function(item) {
-      return String(item.item_id) === String(previous);
-    });
-    select.value = stillExists ? previous : "";
-    quickIssueUiState.selectedItemId = select.value;
+  function focusQuickIssueScan() {
+    const input = document.getElementById("qi-scan-input");
+    if (input && currentPage === "quick-issue" && !quickIssueUiState.saving) {
+      window.setTimeout(function() { input.focus(); }, 30);
+    }
   }
 
   function handleQuickIssueScan() {
     const input = document.getElementById("qi-scan-input");
     if (!input) return;
     const code = String(input.value || "").replace(/[\r\n]+/g, "").trim();
-    if (!code) {
-      showQuickIssueError("QR belum terbaca. Scan kartu QR item atau masukkan Item Code.");
-      input.focus();
-      return;
-    }
-    const items = quickIssueUiState.catalog && Array.isArray(quickIssueUiState.catalog.items)
-      ? quickIssueUiState.catalog.items : [];
-    const item = items.find(function(row) {
-      return String(row.item_code || "").trim().toUpperCase() === code.toUpperCase();
-    });
+    if (!code) { showQuickIssueError("QR belum terbaca. Scan kartu QR item atau masukkan Item Code."); input.focus(); return; }
+    const items = quickIssueUiState.catalog && Array.isArray(quickIssueUiState.catalog.items) ? quickIssueUiState.catalog.items : [];
+    const item = items.find(function(row) { return String(row.item_code || "").trim().toUpperCase() === code.toUpperCase(); });
+    input.value = "";
     if (!item) {
       showQuickIssueError("Item Code " + code + " tidak ditemukan dalam daftar Quick Issue. Pastikan item aktif, Quantity Tracking, dan Serial Required tidak aktif.");
       input.focus();
-      input.select();
+      return;
+    }
+    const balances = getQuickIssueBalances(item.item_id);
+    if (!balances.length) {
+      showQuickIssueError("Tidak ada stok AVAILABLE untuk " + item.item_code + " - " + item.item_name + ".");
+      input.focus();
       return;
     }
     hideQuickIssueError();
     quickIssueUiState.selectedItemId = item.item_id;
-    const select = document.getElementById("qi-item-select");
-    if (select) select.value = item.item_id;
-    input.value = "";
-    renderQuickIssueSelectedItem();
-    input.focus();
+    quickIssueUiState.selectedBalanceIndex = balances.length === 1 ? "0" : "";
+    renderQuickIssueSelectedItem(balances.length === 1);
+    if (balances.length === 1) {
+      const qty = document.getElementById("qi-quantity-input");
+      if (qty) qty.focus();
+    } else {
+      const location = document.getElementById("qi-location-select");
+      if (location) location.focus();
+    }
   }
 
-  function renderQuickIssueSelectedItem() {
-    const container = document.getElementById("qi-location-list");
-    const title = document.getElementById("qi-selected-title");
-    const subtitle = document.getElementById("qi-selected-subtitle");
+  function renderQuickIssueSelectedItem(focusQuantity) {
+    const container = document.getElementById("qi-current-item");
     if (!container) return;
     container.replaceChildren();
-
     const catalog = quickIssueUiState.catalog || {};
-    const item = (catalog.items || []).find(function(row) {
-      return String(row.item_id) === String(quickIssueUiState.selectedItemId);
-    });
+    const item = (catalog.items || []).find(function(row) { return String(row.item_id) === String(quickIssueUiState.selectedItemId); });
     if (!item) {
-      if (title) title.textContent = "Available Stock by Location";
-      if (subtitle) subtitle.textContent = "Pilih atau scan item untuk melihat lokasi dengan stok AVAILABLE.";
-      const empty = document.createElement("div");
-      empty.className = "wms-qi-empty";
-      empty.textContent = "Belum ada item yang dipilih.";
-      container.appendChild(empty);
-      return;
+      const empty = document.createElement("div"); empty.className = "wms-qi-empty"; empty.textContent = "Menunggu scan item berikutnya."; container.appendChild(empty); return;
     }
-
-    if (title) title.textContent = [item.item_code, item.item_name].filter(Boolean).join(" · ");
-    if (subtitle) subtitle.textContent = "Pilih lokasi dan jumlah yang akan dikeluarkan.";
-    const balances = (catalog.balances || []).filter(function(balance) {
-      return String(balance.item_id) === String(item.item_id) &&
-        String(balance.stock_status || "").toUpperCase() === "AVAILABLE" &&
-        Number(balance.quantity_on_hand) > 0;
-    });
-
+    const balances = getQuickIssueBalances(item.item_id);
     if (!balances.length) {
-      const empty = document.createElement("div");
-      empty.className = "wms-qi-empty";
-      empty.textContent = "Tidak ada stok AVAILABLE untuk item ini.";
-      container.appendChild(empty);
-      return;
+      const empty = document.createElement("div"); empty.className = "wms-qi-empty"; empty.textContent = "Tidak ada stok AVAILABLE untuk item ini."; container.appendChild(empty); return;
     }
 
-    balances.forEach(function(balance, index) {
-      const row = document.createElement("div");
-      row.className = "wms-qi-stock-row";
+    const card = document.createElement("div"); card.className = "wms-qi-current-card";
+    const top = document.createElement("div"); top.className = "wms-qi-current-top";
+    const info = document.createElement("div");
+    const name = document.createElement("strong"); name.textContent = [item.item_code, item.item_name].filter(Boolean).join(" · ");
+    const meta = document.createElement("small"); meta.textContent = "Pilih lokasi (jika diperlukan), masukkan jumlah, lalu tekan Enter.";
+    info.appendChild(name); info.appendChild(meta);
+    const stock = document.createElement("span"); stock.className = "wms-qi-stock-pill";
+    stock.textContent = formatTransactionNumber(balances.reduce(function(sum, b) { return sum + Number(b.quantity_on_hand || 0); }, 0)) + " AVAILABLE";
+    top.appendChild(info); top.appendChild(stock); card.appendChild(top);
 
-      const location = document.createElement("div");
-      const locationName = document.createElement("strong");
-      locationName.textContent = [balance.location_code, balance.location_name].filter(Boolean).join(" · ") || "Location";
-      const locationMeta = document.createElement("small");
-      locationMeta.textContent = "Stock status: AVAILABLE";
-      location.appendChild(locationName);
-      location.appendChild(locationMeta);
-
-      const available = document.createElement("div");
-      available.className = "wms-qi-stock-available";
-      const availableValue = document.createElement("strong");
-      availableValue.textContent = formatTransactionNumber(balance.quantity_on_hand);
-      const availableLabel = document.createElement("small");
-      availableLabel.textContent = "Available";
-      available.appendChild(availableValue);
-      available.appendChild(availableLabel);
-
-      const qtyWrap = document.createElement("label");
-      qtyWrap.className = "wms-qi-qty-wrap";
-      const qtyLabel = document.createElement("span");
-      qtyLabel.textContent = "Issue Qty";
-      const qtyInput = document.createElement("input");
-      qtyInput.className = "wms-qi-qty";
-      qtyInput.type = "number";
-      qtyInput.min = "0.000001";
-      qtyInput.step = "any";
-      qtyInput.max = String(balance.quantity_on_hand);
-      qtyInput.value = "1";
-      qtyInput.dataset.qiQty = String(index);
-      qtyInput.setAttribute("aria-label", "Quantity to issue from " + (balance.location_name || "location"));
-      qtyWrap.appendChild(qtyLabel);
-      qtyWrap.appendChild(qtyInput);
-
-      const add = document.createElement("button");
-      add.type = "button";
-      add.className = "wms-qi-button primary qi-add";
-      add.dataset.qiAdd = String(index);
-      add.textContent = "Add";
-      add.dataset.qiBalanceIndex = String(index);
-
-      row.appendChild(location);
-      row.appendChild(available);
-      row.appendChild(qtyWrap);
-      row.appendChild(add);
-      container.appendChild(row);
-
-      // Keep the source balance attached to the rendered row without relying on display text.
-      add._quickIssueBalance = balance;
-    });
+    const form = document.createElement("form"); form.id = "qi-quantity-form"; form.className = "wms-qi-entry-row"; form.autocomplete = "off";
+    let selectedIndex = quickIssueUiState.selectedBalanceIndex;
+    if (balances.length === 1) selectedIndex = "0";
+    const locationLabel = document.createElement("label"); locationLabel.textContent = "Lokasi stok";
+    if (balances.length === 1) {
+      const locationText = document.createElement("input"); locationText.type = "text"; locationText.readOnly = true;
+      locationText.value = [balances[0].location_code, balances[0].location_name].filter(Boolean).join(" · ");
+      locationLabel.appendChild(locationText);
+      quickIssueUiState.selectedBalanceIndex = "0";
+    } else {
+      const select = document.createElement("select"); select.id = "qi-location-select";
+      const placeholder = document.createElement("option"); placeholder.value = ""; placeholder.textContent = "Pilih lokasi..."; select.appendChild(placeholder);
+      balances.forEach(function(balance, index) {
+        const option = document.createElement("option"); option.value = String(index);
+        option.textContent = [balance.location_code, balance.location_name, "Stok: " + formatTransactionNumber(balance.quantity_on_hand)].filter(Boolean).join(" · ");
+        select.appendChild(option);
+      });
+      select.value = selectedIndex || ""; locationLabel.appendChild(select);
+    }
+    const qtyLabel = document.createElement("label"); qtyLabel.textContent = "Jumlah keluar";
+    const qtyInput = document.createElement("input"); qtyInput.id = "qi-quantity-input"; qtyInput.type = "number"; qtyInput.min = "0.000001"; qtyInput.step = "any"; qtyInput.placeholder = "Qty"; qtyInput.value = "1";
+    const hasLocation = balances.length === 1 || selectedIndex !== "";
+    qtyInput.disabled = !hasLocation;
+    qtyLabel.appendChild(qtyInput);
+    const submit = document.createElement("button"); submit.type = "submit"; submit.className = "wms-qi-button primary"; submit.textContent = "Add (Enter)"; submit.disabled = !hasLocation;
+    form.appendChild(locationLabel); form.appendChild(qtyLabel); form.appendChild(submit); card.appendChild(form); container.appendChild(card);
+    if (focusQuantity && hasLocation) window.setTimeout(function() { const el = document.getElementById("qi-quantity-input"); if (el) { el.focus(); el.select(); } }, 20);
   }
 
-  function addQuickIssueCartLine(balanceIndex) {
+  function addQuickIssueCartLine() {
     const catalog = quickIssueUiState.catalog || {};
-    const item = (catalog.items || []).find(function(row) {
-      return String(row.item_id) === String(quickIssueUiState.selectedItemId);
-    });
-    const balances = (catalog.balances || []).filter(function(balance) {
-      return item && String(balance.item_id) === String(item.item_id) &&
-        String(balance.stock_status || "").toUpperCase() === "AVAILABLE" &&
-        Number(balance.quantity_on_hand) > 0;
-    });
-    const balance = balances[Number(balanceIndex)];
-    const row = document.querySelector('.wms-qi-stock-row [data-qi-add="' + String(balanceIndex) + '"]');
-    const qtyInput = row && row.parentElement.querySelector(".wms-qi-qty");
+    const item = (catalog.items || []).find(function(row) { return String(row.item_id) === String(quickIssueUiState.selectedItemId); });
+    if (!item) { focusQuickIssueScan(); return; }
+    const balances = getQuickIssueBalances(item.item_id);
+    const selectedIndex = balances.length === 1 ? 0 : Number(quickIssueUiState.selectedBalanceIndex);
+    const balance = balances[selectedIndex];
+    const qtyInput = document.getElementById("qi-quantity-input");
     const quantity = Number(qtyInput && qtyInput.value);
-    if (!item || !balance) return;
-    if (!Number.isFinite(quantity) || quantity <= 0) {
-      showQuickIssueError("Quantity harus lebih besar dari 0.");
-      if (qtyInput) qtyInput.focus();
-      return;
-    }
+    if (!balance) { showQuickIssueError("Pilih lokasi stok terlebih dahulu."); const location = document.getElementById("qi-location-select"); if (location) location.focus(); return; }
+    if (!Number.isFinite(quantity) || quantity <= 0) { showQuickIssueError("Jumlah harus lebih besar dari 0."); if (qtyInput) qtyInput.focus(); return; }
 
     const key = String(item.item_id) + "::" + String(balance.location_id);
     const existing = quickIssueUiState.cart.find(function(line) { return line.key === key; });
     const existingQty = existing ? Number(existing.quantity) : 0;
     const available = Number(balance.quantity_on_hand) || 0;
     if (existingQty + quantity > available + 0.0000001) {
-      showQuickIssueError("Jumlah melebihi stok AVAILABLE di lokasi ini. Stok: " + formatTransactionNumber(available) + ".");
-      if (qtyInput) qtyInput.focus();
+      showQuickIssueError("Jumlah total item ini melebihi stok AVAILABLE di lokasi " + (balance.location_code || balance.location_name || "terpilih") + ". Stok tersedia: " + formatTransactionNumber(available) + ". Sudah di cart: " + formatTransactionNumber(existingQty) + ".");
+      if (qtyInput) { qtyInput.focus(); qtyInput.select(); }
       return;
     }
+    if (existing) existing.quantity = existingQty + quantity;
+    else quickIssueUiState.cart.push({
+      key: key, item_id: item.item_id, item_code: item.item_code, item_name: item.item_name,
+      uom_id: item.base_uom_id, location_id: balance.location_id, location_code: balance.location_code,
+      location_name: balance.location_name, quantity: quantity, available_quantity: available
+    });
 
-    if (existing) {
-      existing.quantity = existingQty + quantity;
-    } else {
-      quickIssueUiState.cart.push({
-        key: key,
-        item_id: item.item_id,
-        item_code: item.item_code,
-        item_name: item.item_name,
-        uom_id: item.base_uom_id,
-        location_id: balance.location_id,
-        location_code: balance.location_code,
-        location_name: balance.location_name,
-        quantity: quantity,
-        available_quantity: available
-      });
-    }
     hideQuickIssueError();
     renderQuickIssueCart();
-    if (qtyInput) {
-      qtyInput.value = "1";
-      qtyInput.focus();
-    }
+    quickIssueUiState.selectedItemId = "";
+    quickIssueUiState.selectedBalanceIndex = "";
+    renderQuickIssueSelectedItem();
+    focusQuickIssueScan();
   }
 
   function renderQuickIssueCart() {
