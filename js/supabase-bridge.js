@@ -179,6 +179,9 @@
     },
     recordIndividualUnitMovement: function (payload) {
       return invokeRpc("wms_record_individual_unit_movement", { p_payload: payload || {} });
+    },
+    getQuickIssueCatalog: function () {
+      return invokeRpc("wms_get_quick_issue_catalog");
     }
   };
 
