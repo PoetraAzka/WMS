@@ -182,6 +182,15 @@
     },
     getQuickIssueCatalog: function () {
       return invokeRpc("wms_get_quick_issue_catalog");
+    },
+    getItemRequestAdminDepartments: function () {
+      return invokeRpc("wms_get_item_request_admin_departments");
+    },
+    saveItemRequestDepartment: function (payload) {
+      return invokeRpc("wms_save_item_request_department", { p_payload: payload || {} });
+    },
+    setItemRequestDepartmentActive: function (payload) {
+      return invokeRpc("wms_set_item_request_department_active", { p_payload: payload || {} });
     }
   };
 
