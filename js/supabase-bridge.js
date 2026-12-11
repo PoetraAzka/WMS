@@ -208,6 +208,16 @@
       return invokeRpc("wms_take_over_item_request", {
         p_request_id: (payload && payload.request_id) || ""
       });
+    },
+    approveProcessItemRequest: function (payload) {
+      return invokeRpc("wms_approve_process_item_request", {
+        p_request_id: (payload && payload.request_id) || ""
+      });
+    },
+    rejectItemRequest: function (payload) {
+      return invokeRpc("wms_reject_item_request", {
+        p_payload: payload || {}
+      });
     }
   };
 
