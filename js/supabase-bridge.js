@@ -191,6 +191,13 @@
     },
     setItemRequestDepartmentActive: function (payload) {
       return invokeRpc("wms_set_item_request_department_active", { p_payload: payload || {} });
+    },
+    getItemRequestAdminQueue: function (payload) {
+      const p = payload || {};
+      return invokeRpc("wms_get_item_request_queue", {
+        p_search: p.search || "",
+        p_status: p.status || "ACTIVE"
+      });
     }
   };
 
