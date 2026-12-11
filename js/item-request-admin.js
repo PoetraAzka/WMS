@@ -1,6 +1,6 @@
 (function () {
 "use strict";
-let activeRequest=0, searchTimer=null;
+let activeRequest=0, searchTimer=null, refreshTimer=null;
 const labels={"SUBMITTED":"SUBMITTED","UNDER REVIEW":"UNDER REVIEW","APPROVED":"APPROVED","ISSUED":"ISSUED","DELIVERY_ISSUE":"DELIVERY ISSUE","COMPLETED":"COMPLETED","REJECTED":"REJECTED"};
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);}
 function num(v){return Number(v||0).toLocaleString("id-ID",{maximumFractionDigits:2});}
@@ -52,5 +52,10 @@ function load(){
   if(btn){btn.disabled=false;btn.textContent="↻ Refresh";}
  }).getItemRequestAdminQueue({search:search.value.trim(),status:status.value||"ACTIVE"});
 }
-window.initWmsItemRequestQueuePage=function(){if(shell())load();};
+window.initWmsItemRequestQueuePage=function(){
+ if(shell())load();
+ if(!refreshTimer)refreshTimer=window.setInterval(function(){
+  if(document.getElementById("irq-body"))load();
+ },30000);
+};
 })();
