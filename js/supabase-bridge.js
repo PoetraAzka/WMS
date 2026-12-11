@@ -198,6 +198,16 @@
         p_search: p.search || "",
         p_status: p.status || "ACTIVE"
       });
+    },
+    getItemRequestAdminDetail: function (payload) {
+      return invokeRpc("wms_get_item_request_detail", {
+        p_request_id: (payload && payload.request_id) || ""
+      });
+    },
+    takeOverItemRequest: function (payload) {
+      return invokeRpc("wms_take_over_item_request", {
+        p_request_id: (payload && payload.request_id) || ""
+      });
     }
   };
 

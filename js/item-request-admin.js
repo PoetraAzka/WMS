@@ -18,11 +18,15 @@ function shell(){
  <article class="irq-metric irq-problem"><span>Ada Masalah</span><strong id="irq-problem">—</strong><small>Delivery Issue</small></article></section>
  <section class="panel irq-panel"><div class="irq-toolbar"><div><h2>Daftar Permintaan</h2><p>Urutan antrean berdasarkan waktu pengajuan paling awal.</p></div><div class="irq-filters"><input id="irq-search" type="search" placeholder="Cari nomor, nama, Employee ID, department..." aria-label="Cari request" autocomplete="off"><select id="irq-status" aria-label="Filter status"><option value="ACTIVE">Semua Request Aktif</option><option value="ALL">Semua Status</option><option value="SUBMITTED">Submitted</option><option value="UNDER REVIEW">Under Review</option><option value="APPROVED">Approved</option><option value="ISSUED">Issued</option><option value="DELIVERY_ISSUE">Delivery Issue</option><option value="COMPLETED">Completed</option><option value="REJECTED">Rejected</option></select></div></div>
  <div id="irq-message" class="irq-message" role="status" aria-live="polite">Memuat antrean request...</div>
- <div class="table-wrapper"><table class="data-table irq-table"><thead><tr><th>Request No.</th><th>Pemohon</th><th>Department</th><th>Jenis Item</th><th>Total Qty</th><th>Waktu Pengajuan</th><th>Status</th><th>Penanggung Jawab</th></tr></thead><tbody id="irq-body"><tr><td colspan="8" class="empty-state">Memuat antrean request...</td></tr></tbody></table></div>
+ <div class="table-wrapper"><table class="data-table irq-table"><thead><tr><th>Request No.</th><th>Pemohon</th><th>Department</th><th>Jenis Item</th><th>Total Qty</th><th>Waktu Pengajuan</th><th>Status</th><th>Penanggung Jawab</th><th>Aksi</th></tr></thead><tbody id="irq-body"><tr><td colspan="9" class="empty-state">Memuat antrean request...</td></tr></tbody></table></div>
  <div class="irq-footer"><span id="irq-total">0 request</span><span>FIFO · Request tertua ditampilkan lebih dahulu</span></div></section>`;
  document.getElementById("irq-refresh").addEventListener("click",load);
  document.getElementById("irq-status").addEventListener("change",load);
  document.getElementById("irq-search").addEventListener("input",function(){if(searchTimer)window.clearTimeout(searchTimer);searchTimer=window.setTimeout(load,300);});
+ document.getElementById("irq-body").addEventListener("click",function(event){
+  const button=event.target.closest("[data-open-request]");
+  if(button) openDetail(button.getAttribute("data-open-request"));
+ });
  return true;
 }
 function msg(v,error){const el=document.getElementById("irq-message");if(!el)return;el.textContent=v||"";el.className="irq-message"+(error?" error":"");}
@@ -30,12 +34,12 @@ function counts(c){c=c||{};[["irq-new",c.new],["irq-progress",c.in_progress],["i
 function renderRows(list){
  const body=document.getElementById("irq-body"),total=document.getElementById("irq-total");if(!body)return;list=Array.isArray(list)?list:[];
  if(total)total.textContent=num(list.length)+" request";
- if(!list.length){body.innerHTML='<tr><td colspan="8" class="empty-state">Tidak ada request yang sesuai dengan filter.</td></tr>';return;}
+ if(!list.length){body.innerHTML='<tr><td colspan="9" class="empty-state">Tidak ada request yang sesuai dengan filter.</td></tr>';return;}
  body.innerHTML=list.map(r=>{
   const st=String(r.status||""),age=Number(r.age_minutes||0),ageClass=age>=60?"priority":(age>=30?"attention":"normal");
   const emp=r.employee_id?'<span class="irq-muted">ID: '+esc(r.employee_id)+'</span>':'<span class="irq-muted">Employee ID tidak tersedia</span>';
   const admin=r.responsible_admin_email?'<span class="irq-admin">'+esc(r.responsible_admin_email)+'</span>':'<span class="irq-muted">Belum ditangani</span>';
-  return '<tr><td><strong class="irq-no">'+esc(r.request_no)+'</strong></td><td><strong class="irq-name">'+esc(r.requestor_name)+'</strong>'+emp+'</td><td>'+esc(r.department_name||"—")+'</td><td>'+num(r.item_types)+' item</td><td><strong class="irq-qty">'+num(r.total_quantity)+'</strong></td><td><span class="irq-date">'+esc(date(r.submitted_at))+'</span><span class="irq-age '+ageClass+'">'+esc(ageText(age))+'</span></td><td><span class="irq-status irq-status-'+slug(st)+'">'+esc(labels[st]||st)+'</span></td><td>'+admin+'</td></tr>';
+  return '<tr><td><strong class="irq-no">'+esc(r.request_no)+'</strong></td><td><strong class="irq-name">'+esc(r.requestor_name)+'</strong>'+emp+'</td><td>'+esc(r.department_name||"—")+'</td><td>'+num(r.item_types)+' item</td><td><strong class="irq-qty">'+num(r.total_quantity)+'</strong></td><td><span class="irq-date">'+esc(date(r.submitted_at))+'</span><span class="irq-age '+ageClass+'">'+esc(ageText(age))+'</span></td><td><span class="irq-status irq-status-'+slug(st)+'">'+esc(labels[st]||st)+'</span></td><td>'+admin+'</td><td><button type="button" class="btn btn-secondary irq-detail-btn" data-open-request="'+esc(r.request_id)+'">Detail</button></td></tr>';
  }).join("");
 }
 function load(){
@@ -58,4 +62,107 @@ window.initWmsItemRequestQueuePage=function(){
   if(document.getElementById("irq-body"))load();
  },30000);
 };
+
+let activeDetailId = "";
+let detailRequestId = 0;
+function openDetail(id) {
+ if(!id)return;
+ activeDetailId=id;
+ if(typeof window.wmsNavigateTo==="function") window.wmsNavigateTo("item-request-detail");
+ else window.initWmsItemRequestDetailPage();
+}
+function detailMsg(value,error) {
+ const el=document.getElementById("ird-message");if(!el)return;
+ el.textContent=value||"";el.className="ird-message"+(error?" error":"");
+}
+function eventSummary(e) {
+ const d=e.details||{};
+ if(d.responsible_admin_email)return "Penanggung jawab: "+d.responsible_admin_email;
+ if(d.previous_admin_email||d.new_admin_email)return (d.previous_admin_email||"—")+" → "+(d.new_admin_email||"—");
+ if(d.item_count!=null)return d.item_count+" jenis item";
+ if(d.category)return d.category+(d.explanation?": "+d.explanation:"");
+ if(d.transaction_id)return "Transaksi "+d.transaction_id;
+ return d.message||"—";
+}
+function renderRequestDetail(data) {
+ const root=document.getElementById("ird-content");if(!root)return;
+ const r=data.request||{},items=Array.isArray(data.items)?data.items:[],stock=Array.isArray(data.stock_check)?data.stock_check:[],
+ events=Array.isArray(data.events)?data.events:[],history=Array.isArray(data.ownership_history)?data.ownership_history:[];
+ const shortage=stock.some(x=>Number(x.shortage_quantity||0)>0),status=String(r.status||"");
+ const itemRows=items.map((it,i)=>{
+  const s=stock.find(x=>x.request_item_id===it.request_item_id)||{};
+  return '<tr><td>'+(i+1)+'</td><td><strong>'+esc(it.item_name)+'</strong><span class="irq-muted">'+esc(it.item_code)+'</span></td><td>'+esc(it.uom_name||"—")+'</td><td class="ird-number">'+num(it.quantity)+'</td>'+
+   (stock.length?'<td class="ird-number">'+num(s.available_quantity)+'</td><td class="ird-number '+(Number(s.shortage_quantity||0)>0?'ird-shortage':'ird-ok')+'">'+num(s.shortage_quantity)+'</td>':'')+'</tr>';
+ }).join("");
+ const ownershipRows=history.map(h=>'<tr><td>'+esc(date(h.changed_at))+'</td><td>'+esc(h.previous_admin_email||"—")+'</td><td>'+esc(h.new_admin_email||"—")+'</td><td>'+esc(h.changed_by_email||"—")+'</td></tr>').join("");
+ const eventRows=events.map(e=>'<tr><td>'+esc(date(e.created_at))+'</td><td>'+esc(e.event_type||"—")+'</td><td>'+esc(e.actor_type||"—")+'</td><td>'+esc(e.actor_email||"—")+'</td><td>'+esc(eventSummary(e))+'</td></tr>').join("");
+ const canTakeOver=["UNDER REVIEW","APPROVED","ISSUED","DELIVERY_ISSUE"].includes(status);
+ root.innerHTML=
+ '<section class="ird-summary-grid">'+
+ '<article class="ird-summary-card"><span>Request Number</span><strong class="irq-no">'+esc(r.request_no||"—")+'</strong></article>'+
+ '<article class="ird-summary-card"><span>Status</span><strong><span class="irq-status irq-status-'+slug(status)+'">'+esc(labels[status]||status)+'</span></strong></article>'+
+ '<article class="ird-summary-card"><span>Penanggung Jawab</span><strong class="ird-admin">'+esc(r.responsible_admin_email||"Belum ditangani")+'</strong></article>'+
+ '<article class="ird-summary-card"><span>Waktu Pengajuan</span><strong>'+esc(date(r.submitted_at))+'</strong></article></section>'+
+ '<section class="panel ird-panel"><div class="ird-panel-heading"><div><h2>Informasi Pemohon</h2><p>Identitas dan alasan pengajuan.</p></div>'+
+ (canTakeOver?'<button type="button" class="btn btn-secondary" id="ird-takeover">Ambil Alih Request</button>':'')+'</div>'+
+ '<div class="ird-info-grid"><div><label>Nama Pemohon</label><strong>'+esc(r.requestor_name||"—")+'</strong></div>'+
+ '<div><label>Employee ID</label><strong>'+esc(r.employee_id||"Tidak tersedia")+'</strong></div>'+
+ '<div><label>Department</label><strong>'+esc(data.department_name||r.department_name||"—")+'</strong></div>'+
+ '<div><label>Mulai Direview</label><strong>'+esc(date(r.review_started_at))+'</strong></div>'+
+ '<div class="ird-reason"><label>Alasan Request</label><p>'+esc(r.reason||"—").replace(/\\n/g,"<br>")+'</p></div></div></section>'+
+ '<section class="panel ird-panel"><div class="ird-panel-heading"><div><h2>Daftar Item</h2><p>Item dan jumlah yang diminta pemohon.</p></div><span class="ird-count">'+items.length+' jenis item</span></div>'+
+ '<div class="table-wrapper"><table class="data-table ird-table"><thead><tr><th>No.</th><th>Item</th><th>UOM</th><th>Diminta</th>'+(stock.length?'<th>Available</th><th>Kekurangan</th>':'')+'</tr></thead>'+
+ '<tbody>'+(itemRows||'<tr><td colspan="6" class="empty-state">Tidak ada item.</td></tr>')+'</tbody></table></div>'+
+ (stock.length?'<div class="ird-stock-note '+(shortage?'warning':'success')+'">'+(shortage?'Terdapat item dengan stok AVAILABLE yang belum mencukupi.':'Seluruh item memiliki stok AVAILABLE yang mencukupi.')+'</div>':'')+'</section>'+
+ (r.rejection_category?'<section class="panel ird-panel"><div class="ird-panel-heading"><div><h2>Informasi Penolakan</h2></div></div><p>'+esc(r.rejection_category)+'</p><p>'+esc(r.rejection_explanation||"Tidak ada penjelasan tambahan.")+'</p></section>':'')+
+ (r.issue_transaction_id?'<section class="panel ird-panel"><div class="ird-panel-heading"><div><h2>Transaksi ISSUE</h2></div></div><p>'+esc(r.issue_transaction_id)+'</p></section>':'')+
+ '<section class="panel ird-panel"><div class="ird-panel-heading"><div><h2>Riwayat Penanggung Jawab</h2><p>Perubahan kepemilikan request.</p></div></div>'+
+ '<div class="table-wrapper"><table class="data-table ird-table"><thead><tr><th>Waktu</th><th>Sebelumnya</th><th>Admin Baru</th><th>Diubah Oleh</th></tr></thead><tbody>'+
+ (ownershipRows||'<tr><td colspan="4" class="empty-state">Belum ada perpindahan penanggung jawab.</td></tr>')+'</tbody></table></div></section>'+
+ '<section class="panel ird-panel"><div class="ird-panel-heading"><div><h2>Aktivitas Request</h2><p>Catatan aktivitas yang tercatat di sistem.</p></div></div>'+
+ '<div class="table-wrapper"><table class="data-table ird-table"><thead><tr><th>Waktu</th><th>Aktivitas</th><th>Tipe Aktor</th><th>Aktor</th><th>Ringkasan</th></tr></thead><tbody>'+
+ (eventRows||'<tr><td colspan="5" class="empty-state">Belum ada aktivitas.</td></tr>')+'</tbody></table></div></section>';
+ const take=document.getElementById("ird-takeover");if(take)take.addEventListener("click",takeOverRequest);
+}
+function loadRequestDetail() {
+ const id=++detailRequestId;
+ if(!activeDetailId){detailMsg("ID request tidak ditemukan. Kembali ke Request Queue.",true);return;}
+ detailMsg("Memuat detail request...");
+ const root=document.getElementById("ird-content");if(root)root.innerHTML="";
+ google.script.run.withSuccessHandler(result=>{
+  if(id!==detailRequestId)return;
+  if(!result||result.ok===false||!result.request){detailMsg((result&&result.message)||"Detail request tidak dapat dimuat.",true);return;}
+  google.script.run.withSuccessHandler(deptResult=>{
+    if(id!==detailRequestId)return;
+    const departments=deptResult&&Array.isArray(deptResult.departments)?deptResult.departments:[];
+    const match=departments.find(d=>d.department_id===result.request.department_id);
+    if(match)result.department_name=match.department_name;
+    detailMsg("");renderRequestDetail(result);
+  }).withFailureHandler(()=>{
+    if(id!==detailRequestId)return;
+    detailMsg("");renderRequestDetail(result);
+  }).getItemRequestAdminDepartments();
+ }).withFailureHandler(error=>{
+  if(id!==detailRequestId)return;
+  detailMsg(error&&error.message?error.message:"Gagal memuat detail request.",true);
+ }).getItemRequestAdminDetail({request_id:activeDetailId});
+}
+function takeOverRequest() {
+ const btn=document.getElementById("ird-takeover");if(btn){btn.disabled=true;btn.textContent="Memproses...";}
+ google.script.run.withSuccessHandler(result=>{
+  if(!result||result.ok===false){detailMsg((result&&result.message)||"Request gagal diambil alih.",true);if(btn){btn.disabled=false;btn.textContent="Ambil Alih Request";}return;}
+  loadRequestDetail();
+ }).withFailureHandler(error=>{
+  detailMsg(error&&error.message?error.message:"Gagal mengambil alih request.",true);
+  if(btn){btn.disabled=false;btn.textContent="Ambil Alih Request";}
+ }).takeOverItemRequest({request_id:activeDetailId});
+}
+window.wmsOpenItemRequestDetail=openDetail;
+window.initWmsItemRequestDetailPage=function(){
+ const root=document.getElementById("page-content");if(!root)return;
+ root.innerHTML='<section class="page-heading irq-heading"><div><div class="eyebrow">ITEM REQUEST MANAGEMENT</div><h1>Request Detail</h1><p>Informasi lengkap permintaan barang, pemeriksaan stok, dan aktivitas request.</p></div><div class="heading-actions"><button type="button" class="btn btn-secondary" id="ird-back">← Kembali ke Queue</button></div></section><div id="ird-message" class="ird-message" role="status" aria-live="polite">Memuat detail request...</div><div id="ird-content"></div>';
+ document.getElementById("ird-back").addEventListener("click",function(){if(typeof window.wmsNavigateTo==="function")window.wmsNavigateTo("item-request-queue");});
+ loadRequestDetail();
+};
+
 })();
