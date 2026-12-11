@@ -101,6 +101,11 @@
       icon: "▣",
       description: "Antrean permintaan barang dari seluruh department."
     },
+    "item-request-detail": {
+      title: "Request Detail",
+      icon: "▣",
+      description: "Detail permintaan barang dan pemeriksaan ketersediaan stok."
+    },
 
 
     "reports": {
@@ -572,11 +577,23 @@
       return;
     }
 
+    // Item Request Detail.
+    if (page === "item-request-detail") {
+      if (typeof window.initWmsItemRequestDetailPage === "function") {
+        window.initWmsItemRequestDetailPage();
+      } else {
+        renderModuleError("Item Request Detail controller tidak berhasil dimuat.");
+      }
+      return;
+    }
+
     // Other modules.
     renderPlaceholderPage(page);
 
   }
 
+
+  window.wmsNavigateTo = navigateTo;
 
   function updateActiveNavigation(page) {
 
