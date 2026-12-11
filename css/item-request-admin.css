@@ -41,3 +41,16 @@
 .ird-stock-note.success{color:#16734f;background:#eaf8f1}
 @media(max-width:900px){.ird-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.ird-summary-grid{gap:8px}.ird-summary-card{padding:12px}.ird-info-grid{grid-template-columns:1fr}.ird-reason{grid-column:auto}.ird-panel-heading{align-items:flex-start;flex-direction:column}}
+
+/* ITEM REQUEST ADMIN DECISIONS */
+.ird-decision-actions,.ird-reject-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:16px 18px 0}
+.ird-decision-actions .btn:disabled{opacity:.45;cursor:not-allowed}
+.ird-decision-panel .ird-panel-heading{border-bottom:0}
+.ird-decision-hint{margin:10px 18px 0;color:#858aa0;font-size:11px}
+.ird-decision-hint.error{color:#bd3c4d}
+.ird-reject-form{display:grid;grid-template-columns:1fr;gap:8px;margin:16px 18px 0;padding:15px;border:1px solid #f0d6d9;border-radius:10px;background:#fffafb}
+.ird-reject-form label{color:#626881;font-size:11px;font-weight:700}
+.ird-reject-form select,.ird-reject-form textarea{width:100%;border:1px solid #dfe1eb;border-radius:8px;padding:10px 11px;background:#fff;color:#292b49;font:500 12px "Manrope",sans-serif}
+.ird-reject-form select:focus,.ird-reject-form textarea:focus{outline:none;border-color:#7169e8;box-shadow:0 0 0 3px rgba(79,70,229,.10)}
+.ird-reject-actions{padding:4px 0 0}
+@media(max-width:560px){.ird-decision-actions{align-items:stretch;flex-direction:column}.ird-decision-actions .btn,.ird-reject-actions .btn{width:100%}}
