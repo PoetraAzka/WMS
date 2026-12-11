@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="referrer" content="no-referrer">
+  <title>Request Portal — WMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/item-request-portal.css">
+</head>
+<body>
+  <header class="irp-header">
+    <a class="irp-brand" href="request.html" aria-label="WMS Request Portal">
+      <span class="irp-brand-mark">WMS</span>
+      <span><strong>Warehouse</strong><small>ITEM REQUEST PORTAL</small></span>
+    </a>
+    <span class="irp-header-note"><span class="irp-live-dot"></span> Employee Request</span>
+  </header>
+
+  <main class="irp-main">
+    <div id="irp-root">
+      <section class="irp-loading">
+        <span class="irp-spinner"></span>
+        <p>Menyiapkan Request Portal...</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="irp-footer">
+    <span>WMS · Warehouse Management System</span>
+    <span>Request Portal</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/item-request-portal.js"></script>
+</body>
+</html>
