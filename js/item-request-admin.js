@@ -114,6 +114,7 @@ function renderRequestDetail(data) {
  '<div class="table-wrapper"><table class="data-table ird-table"><thead><tr><th>No.</th><th>Item</th><th>UOM</th><th>Diminta</th>'+(stock.length?'<th>Available</th><th>Kekurangan</th>':'')+'</tr></thead>'+
  '<tbody>'+(itemRows||'<tr><td colspan="6" class="empty-state">Tidak ada item.</td></tr>')+'</tbody></table></div>'+
  (stock.length?'<div class="ird-stock-note '+(shortage?'warning':'success')+'">'+(shortage?'Terdapat item dengan stok AVAILABLE yang belum mencukupi.':'Seluruh item memiliki stok AVAILABLE yang mencukupi.')+'</div>':'')+'</section>'+
+ (status==="UNDER REVIEW"?'<section class="panel ird-panel ird-decision-panel"><div class="ird-panel-heading"><div><h2>Keputusan Admin</h2><p>Request dapat diproses atau ditolak setelah pemeriksaan.</p></div></div><div class="ird-decision-actions"><button type="button" class="btn btn-primary" id="ird-approve" '+((stock.length>0&&items.length>0&&!shortage)?'':'disabled')+'>Approve &amp; Process Issue</button><button type="button" class="btn btn-danger" id="ird-show-reject">Decline / Reject</button></div>'+(shortage?'<p class="ird-decision-hint error">Approve tidak tersedia karena stok AVAILABLE belum mencukupi.</p>':stock.length===0?'<p class="ird-decision-hint">Pemeriksaan stok belum tersedia. Approve dinonaktifkan untuk keamanan.</p>':'')+'<div id="ird-reject-form" class="ird-reject-form hidden"><label for="ird-rejection-category">Kategori Penolakan *</label><select id="ird-rejection-category"><option value="">Pilih alasan penolakan</option><option value="STOK_TIDAK_CUKUP">Stok tidak cukup</option><option value="ITEM_TIDAK_TERSEDIA">Item tidak tersedia</option><option value="TIDAK_SESUAI_KETENTUAN">Tidak sesuai ketentuan</option><option value="LAINNYA">Lainnya</option></select><label for="ird-rejection-explanation">Penjelasan (wajib untuk kategori Lainnya)</label><textarea id="ird-rejection-explanation" rows="3" maxlength="2000" placeholder="Tambahkan penjelasan jika diperlukan..."></textarea><div class="ird-reject-actions"><button type="button" class="btn btn-danger" id="ird-confirm-reject">Konfirmasi Penolakan</button><button type="button" class="btn btn-secondary" id="ird-cancel-reject">Batal</button></div></div></section>':'')+
  (r.rejection_category?'<section class="panel ird-panel"><div class="ird-panel-heading"><div><h2>Informasi Penolakan</h2></div></div><p>'+esc(r.rejection_category)+'</p><p>'+esc(r.rejection_explanation||"Tidak ada penjelasan tambahan.")+'</p></section>':'')+
  (r.issue_transaction_id?'<section class="panel ird-panel"><div class="ird-panel-heading"><div><h2>Transaksi ISSUE</h2></div></div><p>'+esc(r.issue_transaction_id)+'</p></section>':'')+
  '<section class="panel ird-panel"><div class="ird-panel-heading"><div><h2>Riwayat Penanggung Jawab</h2><p>Perubahan kepemilikan request.</p></div></div>'+
@@ -123,6 +124,41 @@ function renderRequestDetail(data) {
  '<div class="table-wrapper"><table class="data-table ird-table"><thead><tr><th>Waktu</th><th>Aktivitas</th><th>Tipe Aktor</th><th>Aktor</th><th>Ringkasan</th></tr></thead><tbody>'+
  (eventRows||'<tr><td colspan="5" class="empty-state">Belum ada aktivitas.</td></tr>')+'</tbody></table></div></section>';
  const take=document.getElementById("ird-takeover");if(take)take.addEventListener("click",takeOverRequest);
+ const approve=document.getElementById("ird-approve");if(approve)approve.addEventListener("click",approveAndIssueRequest);
+ const showReject=document.getElementById("ird-show-reject");if(showReject)showReject.addEventListener("click",function(){const form=document.getElementById("ird-reject-form");if(form)form.classList.remove("hidden");});
+ const cancelReject=document.getElementById("ird-cancel-reject");if(cancelReject)cancelReject.addEventListener("click",function(){const form=document.getElementById("ird-reject-form");if(form)form.classList.add("hidden");});
+ const confirmReject=document.getElementById("ird-confirm-reject");if(confirmReject)confirmReject.addEventListener("click",rejectItemRequest);
+}
+function approveAndIssueRequest() {
+ const btn=document.getElementById("ird-approve");
+ if(!activeDetailId||!btn||btn.disabled)return;
+ if(!window.confirm("Approve request ini dan proses pengeluaran seluruh barang melalui transaksi ISSUE? Stok akan berkurang setelah transaksi berhasil."))return;
+ btn.disabled=true;btn.textContent="Memproses ISSUE...";
+ google.script.run.withSuccessHandler(result=>{
+  if(!result||result.ok===false){detailMsg((result&&result.message)||"Request gagal diproses.",true);btn.disabled=false;btn.textContent="Approve & Process Issue";return;}
+  detailMsg(result.message||"Request berhasil diproses menjadi ISSUE.",false);
+  loadRequestDetail();
+ }).withFailureHandler(error=>{
+  detailMsg(error&&error.message?error.message:"Gagal memproses ISSUE.",true);
+  btn.disabled=false;btn.textContent="Approve & Process Issue";
+ }).approveProcessItemRequest({request_id:activeDetailId});
+}
+function rejectItemRequest() {
+ const category=document.getElementById("ird-rejection-category");
+ const explanation=document.getElementById("ird-rejection-explanation");
+ const btn=document.getElementById("ird-confirm-reject");
+ if(!category||!category.value){detailMsg("Pilih kategori penolakan terlebih dahulu.",true);return;}
+ if(category.value==="LAINNYA"&&(!explanation||!explanation.value.trim())){detailMsg("Penjelasan wajib diisi untuk kategori Lainnya.",true);return;}
+ if(!window.confirm("Tolak request ini? Request yang ditolak akan tersimpan dalam riwayat."))return;
+ if(btn){btn.disabled=true;btn.textContent="Menyimpan...";}
+ google.script.run.withSuccessHandler(result=>{
+  if(!result||result.ok===false){detailMsg((result&&result.message)||"Request gagal ditolak.",true);if(btn){btn.disabled=false;btn.textContent="Konfirmasi Penolakan";}return;}
+  detailMsg("Request berhasil ditolak.",false);
+  loadRequestDetail();
+ }).withFailureHandler(error=>{
+  detailMsg(error&&error.message?error.message:"Gagal menolak request.",true);
+  if(btn){btn.disabled=false;btn.textContent="Konfirmasi Penolakan";}
+ }).rejectItemRequest({request_id:activeDetailId,rejection_category:category.value,explanation:explanation?explanation.value.trim():""});
 }
 function loadRequestDetail() {
  const id=++detailRequestId;
