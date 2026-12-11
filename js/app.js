@@ -96,6 +96,12 @@
         "Kelola identitas unit, QR Code, asset movement, custodian, dan kondisi."
 
     },
+    "item-request-queue": {
+      title: "Request Queue",
+      icon: "▣",
+      description: "Antrean permintaan barang dari seluruh department."
+    },
+
 
     "reports": {
 
@@ -556,8 +562,15 @@
       return;
 
     }
-
-
+    // Item Request Admin Queue.
+    if (page === "item-request-queue") {
+      if (typeof window.initWmsItemRequestQueuePage === "function") {
+        window.initWmsItemRequestQueuePage();
+      } else {
+        renderModuleError("Item Request Admin controller tidak berhasil dimuat.");
+      }
+      return;
+    }
 
     // Other modules.
     renderPlaceholderPage(page);
