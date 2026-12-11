@@ -132,7 +132,16 @@ function loadRequestDetail() {
  google.script.run.withSuccessHandler(result=>{
   if(id!==detailRequestId)return;
   if(!result||result.ok===false||!result.request){detailMsg((result&&result.message)||"Detail request tidak dapat dimuat.",true);return;}
-  detailMsg("");renderRequestDetail(result);
+  google.script.run.withSuccessHandler(deptResult=>{
+    if(id!==detailRequestId)return;
+    const departments=deptResult&&Array.isArray(deptResult.departments)?deptResult.departments:[];
+    const match=departments.find(d=>d.department_id===result.request.department_id);
+    if(match)result.department_name=match.department_name;
+    detailMsg("");renderRequestDetail(result);
+  }).withFailureHandler(()=>{
+    if(id!==detailRequestId)return;
+    detailMsg("");renderRequestDetail(result);
+  }).getItemRequestAdminDepartments();
  }).withFailureHandler(error=>{
   if(id!==detailRequestId)return;
   detailMsg(error&&error.message?error.message:"Gagal memuat detail request.",true);
