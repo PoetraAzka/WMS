@@ -36,7 +36,9 @@
 
     persons: [],
 
-    items: []
+    items: [],
+
+    departments: []
 
   };
 
@@ -146,6 +148,8 @@
     ensurePersonsTabButton();
 
     ensureItemsTabButton();
+
+    ensureDepartmentTabButton();
 
     bindTabEvents();
 
@@ -272,17 +276,44 @@
             masterData.items = result.items || [];
           }
 
-          finishLoading();
+          loadDepartments();
 
         })
         .withFailureHandler(function(error) {
 
           masterData.items = [];
           loadErrors.push("Items: " + getErrorMessage(error));
-          finishLoading();
+          loadDepartments();
 
         })
         .getItemsCatalog();
+
+    }
+
+
+    function loadDepartments() {
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+
+          if (!result || !result.ok) {
+            masterData.departments = [];
+            loadErrors.push("Departments gagal dimuat.");
+          } else {
+            masterData.departments = result.departments || [];
+          }
+
+          finishLoading();
+
+        })
+        .withFailureHandler(function(error) {
+
+          masterData.departments = [];
+          loadErrors.push("Departments: " + getErrorMessage(error));
+          finishLoading();
+
+        })
+        .getItemRequestAdminDepartments();
 
     }
 
@@ -397,6 +428,31 @@
   }
 
 
+  function ensureDepartmentTabButton() {
+
+    if (document.querySelector('[data-master-tab="departments"]')) {
+      return;
+    }
+
+    const existingTabs = document.querySelectorAll("[data-master-tab]");
+    if (!existingTabs.length) {
+      throw new Error("Tab Master Data tidak ditemukan.");
+    }
+
+    const reference = existingTabs[existingTabs.length - 1];
+    const button = reference.cloneNode(false);
+
+    button.type = "button";
+    button.dataset.masterTab = "departments";
+    button.textContent = "Departments";
+    button.classList.remove("active");
+    button.setAttribute("aria-label", "Departments");
+
+    reference.parentNode.appendChild(button);
+
+  }
+
+
   /* =========================================================
      05. TAB NAVIGATION
   ========================================================= */
@@ -482,6 +538,12 @@
         title: "Items",
         button: "+ Add Item",
         placeholder: "Search item..."
+      },
+
+      departments: {
+        title: "Request Departments",
+        button: "+ Add Department",
+        placeholder: "Search department..."
       }
 
     };
@@ -676,6 +738,20 @@
     }
 
 
+    else if (activeTab === "departments") {
+
+      records = masterData.departments;
+
+      headers = [
+        "Department Name",
+        "Linked Requests",
+        "Status",
+        "Actions"
+      ];
+
+    }
+
+
     // Filter search.
     const filtered = records.filter(function (record) {
 
@@ -734,6 +810,8 @@
           cell.textContent = "Belum ada person. Silakan tambahkan person pertama.";
         } else if (activeTab === "items") {
           cell.textContent = "Belum ada item. Tambahkan Category dan UOM terlebih dahulu, lalu buat item pertama.";
+        } else if (activeTab === "departments") {
+          cell.textContent = "Belum ada Department. Tambahkan Department pertama untuk digunakan pada Request Portal.";
         } else {
           cell.textContent = "Belum ada data. Silakan tambahkan data pertama.";
         }
@@ -826,6 +904,14 @@
         appendCell(row, formatItemNumber(record.minimum_stock));
         appendCell(row, formatItemNumber(record.reorder_quantity));
         appendCell(row, record.serial_required ? "Yes" : "No");
+
+      }
+
+
+      else if (activeTab === "departments") {
+
+        appendCell(row, record.department_name);
+        appendCell(row, formatItemNumber(record.request_count || 0));
 
       }
 
@@ -1169,6 +1255,19 @@
     }
 
 
+    // REQUEST DEPARTMENT FORM.
+    else if (activeTab === "departments") {
+
+      buildDepartmentForm(
+        record,
+        title,
+        description,
+        fields
+      );
+
+    }
+
+
     modal.classList.remove("hidden");
 
   }
@@ -1192,13 +1291,60 @@
       return record.item_id;
     }
 
+    if (activeTab === "departments") {
+      return record.department_id;
+    }
+
     return record.person_id;
 
   }
 
 
   /* =========================================================
-     11. CATEGORY FORM
+     11. REQUEST DEPARTMENT FORM
+  ========================================================= */
+
+  function buildDepartmentForm(
+    record,
+    title,
+    description,
+    fields
+  ) {
+
+    title.textContent = record
+      ? "Edit Department"
+      : "Add Department";
+
+    description.textContent =
+      "Department digunakan pemohon saat membuat Item Request.";
+
+    fields.innerHTML = `
+      <div class="master-field">
+        <label for="department-name">Department Name *</label>
+        <input
+          id="department-name"
+          type="text"
+          maxlength="120"
+          required
+          autocomplete="off"
+          placeholder="Contoh: Operations">
+      </div>
+      <div class="field-hint">
+        Department yang dinonaktifkan tidak akan muncul pada Request Portal.
+        Riwayat request sebelumnya tetap tersimpan.
+      </div>
+    `;
+
+    if (record) {
+      document.getElementById("department-name").value =
+        record.department_name || "";
+    }
+
+  }
+
+
+  /* =========================================================
+     12. CATEGORY FORM
   ========================================================= */
 
   function buildCategoryForm(
@@ -2218,8 +2364,19 @@
       });
 
 
+    // REQUEST DEPARTMENTS.
+    if (activeTab === "departments") {
+
+      runner.saveItemRequestDepartment({
+        department_id: id || null,
+        department_name: document.getElementById("department-name").value.trim()
+      });
+
+    }
+
+
     // CATEGORIES.
-    if (activeTab === "categories") {
+    else if (activeTab === "categories") {
 
       runner.saveCategory({
 
@@ -2403,6 +2560,16 @@
 
     }
 
+    else if (activeTab === "departments") {
+
+      id = record.department_id;
+
+      name = record.department_name;
+
+      type = "DEPARTMENT";
+
+    }
+
     else {
 
       id = record.person_id;
@@ -2522,6 +2689,16 @@
 
       });
 
+    } else if (type === "DEPARTMENT") {
+
+      runner.setItemRequestDepartmentActive({
+
+        department_id: id,
+
+        is_active: newStatus
+
+      });
+
     } else {
 
       runner.setMasterRecordActive({
@@ -2601,6 +2778,8 @@
 
     if (activeTab === "items") return "Item";
 
+    if (activeTab === "departments") return "Department";
+
     return "Person";
 
   }
@@ -2615,6 +2794,8 @@
     if (type === "LOCATION") return "Location";
 
     if (type === "ITEM") return "Item";
+
+    if (type === "DEPARTMENT") return "Department";
 
     return "Person";
 
