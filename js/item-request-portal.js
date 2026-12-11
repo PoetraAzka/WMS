@@ -291,19 +291,6 @@
         }, 350);
       });
     }
-    root.addEventListener("click", handleComposerClick, { once: true });
-    root.addEventListener("click", function delegated(event) {
-      const add = event.target.closest("[data-add-item]");
-      if (add) addItem(add.dataset.addItem);
-      const remove = event.target.closest("[data-remove-item]");
-      if (remove) { cart.delete(remove.dataset.removeItem); renderCart(); }
-      const close = event.target.closest("#irp-review-close");
-      if (close) document.getElementById("irp-review").hidden = true;
-      const submit = event.target.closest("#irp-submit-confirm");
-      if (submit) submitRequest();
-      const save = event.target.closest("#irp-save-edit-confirm");
-      if (save) saveRequestEdit();
-    });
     root.addEventListener("change", function (event) {
       const input = event.target.closest("[data-cart-qty]");
       if (!input) return;
@@ -330,7 +317,18 @@
     if (back) back.addEventListener("click", function () { editMode = false; renderRequestView(currentRequest, currentToken); });
   }
 
-  function handleComposerClick() {}
+  function handleRootClick(event) {
+    const add = event.target.closest("[data-add-item]");
+    if (add) addItem(add.dataset.addItem);
+    const remove = event.target.closest("[data-remove-item]");
+    if (remove) { cart.delete(remove.dataset.removeItem); renderCart(); }
+    const close = event.target.closest("#irp-review-close");
+    if (close) document.getElementById("irp-review").hidden = true;
+    const submit = event.target.closest("#irp-submit-confirm");
+    if (submit) submitRequest();
+    const save = event.target.closest("#irp-save-edit-confirm");
+    if (save) saveRequestEdit();
+  }
 
   async function submitRequest() {
     const button = document.getElementById("irp-submit-confirm");
@@ -455,6 +453,9 @@
     try {
       const data = await rpc("wms_get_item_request_public", { p_token: currentToken });
       if (!data.request) throw new Error("Data request tidak ditemukan.");
+      await loadDepartments();
+      const department = departments.find(d => d.department_id === data.request.department_id);
+      data.request.department_name = department ? department.department_name : "—";
       renderRequestView(data, currentToken);
     } catch (error) {
       root.innerHTML = renderIntro("Link Request Tidak Valid", "Link mungkin salah, sudah tidak berlaku, atau request telah dibatalkan.") +
@@ -489,5 +490,6 @@
     }
   }
 
+  root.addEventListener("click", handleRootClick);
   start();
 })();
