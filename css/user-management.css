@@ -43,3 +43,18 @@
 .um-loading { padding:28px 20px; color:#77798a; text-align:center; }
 @media (max-width:800px) { .um-detail-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:520px) { .um-detail-header { align-items:flex-start; padding:20px 16px; } .um-detail-grid { grid-template-columns:1fr; } .um-detail-toolbar { padding:14px 16px 0; } .um-detail-section { padding:18px 16px; } .um-detail-note { margin:0 16px 16px; } }
+
+
+/* User edit actions */
+.um-actions-section { padding:0 20px 20px; }
+.um-actions-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 0; border-top:1px solid #ececf3; }
+.um-actions-heading h3 { margin:0 0 5px; color:#292b49; font-size:15px; }
+.um-actions-heading p { margin:0; color:#858698; font-size:12px; }
+.um-edit-panel { padding:18px; border:1px solid #e6e5f1; border-radius:10px; background:#fafaff; }
+.um-edit-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.um-edit-fields label { display:flex; flex-direction:column; gap:7px; color:#55576b; font-size:12px; font-weight:700; }
+.um-edit-fields input,.um-edit-fields select { width:100%; min-height:40px; box-sizing:border-box; padding:9px 11px; border:1px solid #dedfeb; border-radius:8px; background:#fff; color:#34364f; font:inherit; font-weight:400; }
+.um-edit-footer { display:flex; justify-content:flex-end; gap:9px; margin-top:18px; }
+.um-edit-feedback { margin:10px 0 0; font-size:12px; }
+.um-edit-error { color:#a12b35; }
+@media(max-width:600px) { .um-actions-section { padding:0 16px 16px; } .um-edit-fields { grid-template-columns:1fr; } .um-actions-heading { align-items:flex-start; flex-direction:column; } .um-actions-heading button { width:100%; } .um-edit-footer button { flex:1; } }
