@@ -98,6 +98,14 @@
     getUserManagementList: function (params) {
       return invokeRpc("wms_get_user_management_list", params || {});
     },
+    updateAdminUser: function (payload) {
+      const p = payload || {};
+      return invokeRpc("wms_admin_update_user", {
+        p_email: p.email || "",
+        p_display_name: p.display_name || null,
+        p_role: p.role || null
+      });
+    },
     getWmsSessionInfo: function () {
       return handleGetSessionInfo();
     },
