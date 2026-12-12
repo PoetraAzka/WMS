@@ -71,21 +71,47 @@ BEGIN
       USING ERRCODE = '42501';
   END IF;
 
+  -- Reject unknown modules/actions even for SUPER_ADMIN. This keeps typos
+  -- fail-closed and prevents accidental authorization of undefined actions.
+  IF v_module NOT IN (
+    'dashboard',
+    'master_data',
+    'inventory',
+    'transactions',
+    'assets',
+    'item_request',
+    'reports',
+    'user_management',
+    'access_permissions',
+    'system_configuration',
+    'audit_log'
+  ) OR v_action NOT IN ('READ', 'WRITE', 'APPROVE', 'REJECT', 'MANAGE') THEN
+    RAISE EXCEPTION 'WMS_PERMISSION_DENIED'
+      USING ERRCODE = '42501';
+  END IF;
+
   IF v_role = 'SUPER_ADMIN' THEN
     v_allowed := true;
 
   ELSIF v_role = 'ADMIN' THEN
     v_allowed :=
-      v_module IN (
-        'dashboard',
-        'master_data',
-        'inventory',
-        'transactions',
-        'assets',
-        'item_request',
-        'reports'
+      (
+        v_module = 'dashboard' AND v_action = 'READ'
       )
-      AND v_action IN ('READ', 'WRITE', 'APPROVE', 'REJECT');
+      OR (
+        v_module IN (
+          'master_data',
+          'inventory',
+          'transactions',
+          'assets',
+          'reports'
+        )
+        AND v_action IN ('READ', 'WRITE')
+      )
+      OR (
+        v_module = 'item_request'
+        AND v_action IN ('READ', 'WRITE', 'APPROVE', 'REJECT')
+      );
 
   ELSIF v_role = 'VIEWER' THEN
     v_allowed :=
