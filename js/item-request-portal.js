@@ -77,7 +77,7 @@
       "SUBMITTED": "Menunggu Review",
       "UNDER REVIEW": "Sedang Direview",
       "APPROVED": "Disetujui",
-      "ISSUED": "Sudah Diserahkan",
+      "ISSUED": "Menunggu Konfirmasi Penerimaan",
       "DELIVERY_ISSUE": "Ada Masalah Penyerahan",
       "COMPLETED": "Selesai",
       "REJECTED": "Ditolak"
@@ -415,7 +415,8 @@
       '<div class="irp-notice" style="margin-top:14px"><strong>Alasan:</strong><br>' + escapeHtml(request.reason) + '</div></section>' +
       (request.status === "REJECTED" ? '<section class="irp-panel"><div class="irp-panel-head"><div><h2>Alasan Penolakan</h2></div></div><p class="irp-notice error">' +
         escapeHtml(request.rejection_explanation || request.rejection_category || "Request ditolak.") + '</p></section>' : '') +
-      '<section class="irp-panel"><div class="irp-panel-head"><div><h2>Aksi Request</h2><p>' +
+      (request.status === "ISSUED" ? '<section class="irp-panel irp-confirm-panel"><div class="irp-panel-head"><div><h2>Konfirmasi Penerimaan</h2><p>Admin telah memproses pengeluaran barang. Periksa seluruh barang di atas sebelum memberikan konfirmasi.</p></div></div><div class="irp-confirm-note">Konfirmasi hanya jika Anda sudah menerima seluruh barang sesuai jumlah yang tercantum.</div><div class="irp-actions" style="justify-content:flex-start"><button id="irp-confirm-receipt" class="irp-btn irp-btn-primary" type="button">Saya Sudah Menerima Semua Barang</button></div></section>' : '') +
+      '<section class="irp-panel"><div class="irp-panel-head"><div><h2>Aksi Request</h2><p>'
       (permissions.can_edit ? "Request belum direview Admin. Anda masih dapat mengubah barang atau membatalkan request." : "Request tidak dapat diedit atau dibatalkan setelah Admin memulai review.") +
       '</p></div></div><div class="irp-actions" style="justify-content:flex-start">' +
       (permissions.can_edit ? '<button id="irp-edit-request" class="irp-btn irp-btn-primary" type="button">Ubah Daftar Barang</button>' : '') +
@@ -423,6 +424,8 @@
       '<button id="irp-copy-current-link" class="irp-btn irp-btn-secondary" type="button">Salin Link Aman</button>' +
       '</div></section>';
 
+    const confirmReceipt = document.getElementById("irp-confirm-receipt");
+    if (confirmReceipt) confirmReceipt.addEventListener("click", confirmRequestReceipt);
     const edit = document.getElementById("irp-edit-request");
     if (edit) edit.addEventListener("click", function () {
       editMode = true;
@@ -436,6 +439,23 @@
       try { await navigator.clipboard.writeText(window.location.href); copy.textContent = "Tersalin ✓"; }
       catch (_) { showNotice("Salin URL dari address bar browser.", ""); }
     });
+  }
+
+  async function confirmRequestReceipt() {
+    const button = document.getElementById("irp-confirm-receipt");
+    if (!currentToken || !button || button.disabled) return;
+    if (!window.confirm("Konfirmasi bahwa Anda telah menerima seluruh barang sesuai daftar dan jumlah pada request ini?")) return;
+    button.disabled = true;
+    button.textContent = "Menyimpan konfirmasi...";
+    try {
+      await rpc("wms_confirm_item_request_completion", { p_token: currentToken });
+      showNotice("Penerimaan berhasil dikonfirmasi. Request sekarang berstatus Selesai.", "success");
+      await loadPublicRequest();
+    } catch (error) {
+      showNotice(error.message || "Konfirmasi penerimaan gagal disimpan.", "error");
+      button.disabled = false;
+      button.textContent = "Saya Sudah Menerima Semua Barang";
+    }
   }
 
   async function cancelRequest() {
