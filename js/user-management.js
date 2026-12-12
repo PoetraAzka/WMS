@@ -199,7 +199,7 @@
         renderRows();
       });
 
-      const initials = textValue(user.display_name).trim().split(/\\s+/).slice(0, 2)
+      const initials = textValue(user.display_name).trim().split(/\s+/).slice(0, 2)
         .map(function (part) { return part.charAt(0); }).join("").toUpperCase();
       view.querySelector(".um-avatar").textContent = initials || "U";
       view.querySelector("#um-detail-name").textContent = textValue(user.display_name);
