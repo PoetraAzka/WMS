@@ -416,7 +416,7 @@
       (request.status === "REJECTED" ? '<section class="irp-panel"><div class="irp-panel-head"><div><h2>Alasan Penolakan</h2></div></div><p class="irp-notice error">' +
         escapeHtml(request.rejection_explanation || request.rejection_category || "Request ditolak.") + '</p></section>' : '') +
       (request.status === "ISSUED" ? '<section class="irp-panel irp-confirm-panel"><div class="irp-panel-head"><div><h2>Konfirmasi Penerimaan</h2><p>Admin telah memproses pengeluaran barang. Periksa seluruh barang di atas sebelum memberikan konfirmasi.</p></div></div><div class="irp-confirm-note">Konfirmasi hanya jika Anda sudah menerima seluruh barang sesuai jumlah yang tercantum.</div><div class="irp-actions" style="justify-content:flex-start"><button id="irp-confirm-receipt" class="irp-btn irp-btn-primary" type="button">Saya Sudah Menerima Semua Barang</button></div></section>' : '') +
-      '<section class="irp-panel"><div class="irp-panel-head"><div><h2>Aksi Request</h2><p>'
+      '<section class="irp-panel"><div class="irp-panel-head"><div><h2>Aksi Request</h2><p>' +
       (permissions.can_edit ? "Request belum direview Admin. Anda masih dapat mengubah barang atau membatalkan request." : "Request tidak dapat diedit atau dibatalkan setelah Admin memulai review.") +
       '</p></div></div><div class="irp-actions" style="justify-content:flex-start">' +
       (permissions.can_edit ? '<button id="irp-edit-request" class="irp-btn irp-btn-primary" type="button">Ubah Daftar Barang</button>' : '') +
