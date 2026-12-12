@@ -127,3 +127,9 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   .irp-detail-grid { grid-template-columns:1fr; }
   .irp-footer { padding:12px 16px; font-size:9px; }
 }
+
+/* REQUESTOR RECEIPT CONFIRMATION */
+.irp-confirm-panel{border-color:#ccebdc;background:linear-gradient(180deg,#fff 0%,#fbfffd 100%)}
+.irp-confirm-note{padding:12px 14px;border:1px solid #d9eee3;border-radius:10px;color:#426b58;background:#f1faf5;font-size:11px;line-height:1.7}
+.irp-confirm-panel .irp-actions{margin-top:13px}
+.irp-confirm-panel .irp-btn:disabled{opacity:.6;cursor:wait}
