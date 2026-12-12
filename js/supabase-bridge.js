@@ -95,6 +95,9 @@
   }
 
   const RPC_HANDLERS = {
+    getUserManagementList: function (params) {
+      return invokeRpc("wms_get_user_management_list", params || {});
+    },
     getWmsSessionInfo: function () {
       return handleGetSessionInfo();
     },
