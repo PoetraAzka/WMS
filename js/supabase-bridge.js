@@ -98,33 +98,12 @@
     getUserManagementList: function (params) {
       return invokeRpc("wms_get_user_management_list", params || {});
     },
-    setUserActive: async function (payload) {
-      if (!supabaseClient) throw new Error("Supabase belum dikonfigurasi.");
+    setUserActive: function (payload) {
       const p = payload || {};
-      const sessionResult = await supabaseClient.auth.getSession();
-      if (sessionResult.error) throw formatRpcError(sessionResult.error);
-      const session = sessionResult.data && sessionResult.data.session;
-      if (!session || !session.access_token) {
-        throw new Error("Sesi login tidak ditemukan. Silakan login kembali.");
-      }
-      const response = await fetch("/api/user-management/status", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + session.access_token
-        },
-        body: JSON.stringify({
-          email: p.email || "",
-          is_active: p.is_active === true
-        })
+      return invokeRpc("wms_admin_set_user_active", {
+        p_email: p.email || "",
+        p_is_active: p.is_active === true
       });
-      let result;
-      try { result = await response.json(); }
-      catch (_) { throw new Error("Respons endpoint status akun tidak valid."); }
-      if (!response.ok || !result || result.ok !== true) {
-        throw new Error((result && result.message) || "Gagal mengubah status akun.");
-      }
-      return result;
     },
     updateAdminUser: function (payload) {
       const p = payload || {};
