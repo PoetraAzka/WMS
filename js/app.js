@@ -587,6 +587,21 @@
       return;
     }
 
+    // System Settings / User Management.
+    if (page === "settings") {
+      if (!currentAdmin || currentAdmin.role !== "SUPER_ADMIN") {
+        renderModuleError("Akses ditolak. Halaman ini hanya tersedia untuk Super Admin.");
+        navigateTo("dashboard");
+        return;
+      }
+      if (typeof window.initWmsUserManagementPage === "function") {
+        window.initWmsUserManagementPage();
+      } else {
+        renderModuleError("User Management controller tidak berhasil dimuat.");
+      }
+      return;
+    }
+
     // Other modules.
     renderPlaceholderPage(page);
 
