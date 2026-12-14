@@ -192,7 +192,7 @@
           <h3>Informasi Akun</h3>
           <div id="um-detail-fields" class="um-detail-grid"></div>
         </section>
-        <p class="um-detail-note">Informasi akun ditampilkan dalam mode baca. Pengelolaan akun akan tersedia setelah fungsi undangan dan perubahan akun selesai dibuat.</p>`;
+  `;
 
       view.querySelector("#um-back").addEventListener("click", function () {
         selectedUser = null;
@@ -219,17 +219,47 @@
       const actionsHeading = document.createElement("h3");
       actionsHeading.textContent = "Pengelolaan Akun";
       const actionsDescription = document.createElement("p");
-      actionsDescription.textContent = "Ubah nama lengkap atau role pengguna.";
+      actionsDescription.textContent = "Ubah profil, role, dan status akses pengguna.";
       actionsTitle.append(actionsHeading, actionsDescription);
       const editButton = document.createElement("button");
       editButton.type = "button";
       editButton.className = "btn btn-primary";
       editButton.textContent = "Edit User";
-      actionsHeader.append(actionsTitle, editButton);
+      const statusButton = document.createElement("button");
+      statusButton.type = "button";
+      statusButton.className = user.status === "ACTIVE" ? "btn btn-secondary" : "btn btn-primary";
+      statusButton.textContent = user.status === "ACTIVE" ? "Deactivate User" : "Activate User";
+      statusButton.disabled = !["ACTIVE", "DISABLED"].includes(user.status);
+      actionsHeader.append(actionsTitle, editButton, statusButton);
       const editPanel = document.createElement("div");
       editPanel.className = "um-edit-panel hidden";
       actions.append(actionsHeader, editPanel);
       view.appendChild(actions);
+
+      statusButton.addEventListener("click", function () {
+        const nextActive = user.status !== "ACTIVE";
+        const actionLabel = nextActive ? "mengaktifkan" : "menonaktifkan";
+        if (!window.confirm("Yakin ingin " + actionLabel + " akun " + textValue(user.email) + "?")) return;
+        statusButton.disabled = true;
+        statusButton.textContent = "Memproses...";
+        google.script.run
+          .withSuccessHandler(function (result) {
+            if (!result || result.ok !== true) {
+              statusButton.disabled = false;
+              statusButton.textContent = nextActive ? "Activate User" : "Deactivate User";
+              showNotice((result && result.message) || "Perubahan status gagal.", true);
+              return;
+            }
+            showNotice(result.message || "Status akun berhasil diperbarui.", false);
+            loadUsers(user.email);
+          })
+          .withFailureHandler(function (error) {
+            statusButton.disabled = false;
+            statusButton.textContent = nextActive ? "Activate User" : "Deactivate User";
+            showNotice(error && error.message ? error.message : "Gagal mengubah status akun.", true);
+          })
+          .setUserActive({ email: user.email, is_active: nextActive });
+      });
 
       editButton.addEventListener("click", function () {
         editPanel.classList.toggle("hidden");
