@@ -52,6 +52,7 @@
               <option value="EXPIRED">Expired</option>
             </select>
           </div>
+          <button id="um-add" type="button" class="btn btn-primary">+ Tambah User</button>
           <button id="um-refresh" type="button" class="btn btn-secondary">↻ Refresh</button>
         </div>
         <div id="um-notice" class="um-notice hidden" role="status" aria-live="polite"></div>
@@ -399,6 +400,68 @@
           p_status: status.value
         });
     }
+
+
+    function renderAddForm() {
+      selectedUser = null;
+      notice.classList.add("hidden");
+      view.innerHTML = `
+        <form id="um-add-form" class="um-edit-form">
+          <h3>Tambah User Baru</h3>
+          <div class="um-edit-fields">
+            <label>Nama Lengkap
+              <input id="um-add-name" type="text" minlength="2" maxlength="100" required autocomplete="off">
+            </label>
+            <label>Email
+              <input id="um-add-email" type="email" maxlength="150" required autocomplete="off">
+            </label>
+            <label>Role
+              <select id="um-add-role">
+                <option value="ADMIN">Admin</option>
+                <option value="SUPER_ADMIN">Super Admin</option>
+              </select>
+            </label>
+          </div>
+          <div class="um-edit-footer">
+            <button id="um-add-cancel" type="button" class="btn btn-secondary">Batal</button>
+            <button id="um-add-save" type="submit" class="btn btn-primary">Simpan User</button>
+          </div>
+        </form>`;
+
+      view.querySelector("#um-add-cancel").addEventListener("click", function () {
+        renderRows();
+      });
+
+      view.querySelector("#um-add-form").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const save = view.querySelector("#um-add-save");
+        const email = view.querySelector("#um-add-email").value.trim().toLowerCase();
+        save.disabled = true;
+        save.textContent = "Menyimpan...";
+
+        try {
+          const response = await window.WMS_AUTH.client.rpc("wms_admin_add_user", {
+            p_email: email,
+            p_display_name: view.querySelector("#um-add-name").value.trim(),
+            p_role: view.querySelector("#um-add-role").value
+          });
+          if (response.error) throw new Error(response.error.message);
+
+          renderRows();
+          showNotice(
+            "User " + email + " terdaftar. Jika akun login belum ada, buat di Supabase > Authentication > Users dengan email yang sama.",
+            false
+          );
+          loadUsers();
+        } catch (error) {
+          save.disabled = false;
+          save.textContent = "Simpan User";
+          showNotice(error && error.message ? error.message : "Gagal menambahkan user.", true);
+        }
+      });
+    }
+
+    document.getElementById("um-add").addEventListener("click", renderAddForm);
 
     search.addEventListener("input", renderRows);
     role.addEventListener("change", loadUsers);
