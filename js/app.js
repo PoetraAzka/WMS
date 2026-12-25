@@ -1,4 +1,3 @@
-
 /***************************************************************
  * WMS - FRONTEND APPLICATION CONTROLLER
  * Version : 1.11.0
@@ -151,7 +150,13 @@
   }
 
 
+  let sessionCheckPending = false;
+
+
   function requestWmsSession() {
+
+    if (sessionCheckPending) return;
+
 
     setAuthMessage(
       "Memverifikasi identitas Admin..."
@@ -175,6 +180,8 @@
 
 
     // Request authentication.
+    sessionCheckPending = true;
+
     google.script.run
 
       .withSuccessHandler(
@@ -214,6 +221,9 @@
   ========================================================= */
 
   function handleAuthentication(result) {
+
+    sessionCheckPending = false;
+
 
     if (!result || !result.authorized) {
 
@@ -285,6 +295,9 @@
 
 
   function handleAuthenticationError(error) {
+
+    sessionCheckPending = false;
+
 
     console.error(
       "WMS Authentication Error:",
@@ -4376,7 +4389,7 @@
           .withSuccessHandler(function(postResult) {
             setQuickIssueSaving(false);
             if (!postResult || !postResult.ok) {
-              showQuickIssueToast("Draft " + (result.transaction_no || "Quick Issue") + " tersimpan, tetapi belum berhasil diposting. Periksa transaksi melalui Inventory Transactions.", "error");
+              handleQuickIssuePostFailure(result.transaction_no, "");
               return;
             }
             quickIssueUiState.cart = [];
@@ -4388,7 +4401,7 @@
           })
           .withFailureHandler(function(postError) {
             setQuickIssueSaving(false);
-            showQuickIssueToast("Draft " + (result.transaction_no || "Quick Issue") + " tersimpan, tetapi posting gagal: " + getAppErrorMessage(postError), "error");
+            handleQuickIssuePostFailure(result.transaction_no, getAppErrorMessage(postError));
           })
           .postInventoryTransaction({id: result.transaction_id});
       })
@@ -4398,6 +4411,20 @@
       })
       .createInventoryDraft(payload);
   }
+
+  function handleQuickIssuePostFailure(transactionNo, detail) {
+    // Draft sudah ada di server. Cart dikosongkan agar klik ulang tidak membuat
+    // draft kedua (risiko stok berkurang dua kali).
+    quickIssueUiState.cart = [];
+    renderQuickIssueCart();
+    loadQuickIssueCatalog(false);
+    showQuickIssueError(
+      "Draft " + (transactionNo || "Quick Issue") + " tersimpan, tetapi posting belum terkonfirmasi" +
+      (detail ? ": " + detail : ".") +
+      " Cek statusnya di Inventory Transactions dan post dari sana. Jangan input ulang."
+    );
+  }
+
 
   function setQuickIssueSaving(saving, stage) {
     quickIssueUiState.saving = Boolean(saving);
@@ -5503,7 +5530,7 @@
     }
 
     if (typeof google === "undefined" || !google.script || !google.script.run) {
-      setAssetQrScanStatus("Koneksi Google Apps Script tidak tersedia. Muat ulang WMS lalu coba lagi.", "error");
+      setAssetQrScanStatus("Koneksi backend WMS tidak tersedia. Muat ulang WMS lalu coba lagi.", "error");
       input.focus();
       return;
     }
@@ -5545,7 +5572,7 @@
       const currentInput = releaseScanControls();
       assetUiState.scanRequestId++;
       setAssetQrScanStatus(
-        "Server WMS belum merespons dalam 30 detik. Periksa Apps Script > Executions, lalu scan ulang.",
+        "Server WMS belum merespons dalam 30 detik. Periksa koneksi internet, lalu scan ulang.",
         "error"
       );
       if (currentInput) {
@@ -5562,7 +5589,7 @@
           if (currentPage !== "assets") return;
 
           if (!result || !result.ok || !result.unit) {
-            setAssetQrScanStatus("Respons pencarian QR tidak valid. Periksa eksekusi Apps Script.", "error");
+            setAssetQrScanStatus("Respons pencarian QR tidak valid. Periksa log Supabase.", "error");
             if (currentInput) currentInput.focus();
             return;
           }
@@ -5688,6 +5715,13 @@
     condition.required = type === "CONDITION_CHANGE";
   }
 
+  function visibleAssetMovementValue(fieldId) {
+    const wrap = document.getElementById(fieldId + "-wrap");
+    if (wrap && wrap.classList.contains("hidden")) return "";
+    return document.getElementById(fieldId).value;
+  }
+
+
   function saveAssetMovement(event) {
     event.preventDefault();
     if (assetUiState.isMoving || !assetUiState.activeUnit) return;
@@ -5701,8 +5735,8 @@
     const payload = {
       unit_id: assetUiState.activeUnit.unit_id,
       movement_type: type,
-      to_location_id: document.getElementById("asset-movement-location").value,
-      to_custodian_person_id: document.getElementById("asset-movement-custodian").value,
+      to_location_id: visibleAssetMovementValue("asset-movement-location"),
+      to_custodian_person_id: visibleAssetMovementValue("asset-movement-custodian"),
       received_by_person_id: document.getElementById("asset-movement-received-by").value,
       to_status: document.getElementById("asset-movement-status").value,
       to_condition: document.getElementById("asset-movement-condition").value,
