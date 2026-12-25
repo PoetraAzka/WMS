@@ -109,7 +109,7 @@ function renderRequestDetail(data) {
  '<div><label>Employee ID</label><strong>'+esc(r.employee_id||"Tidak tersedia")+'</strong></div>'+
  '<div><label>Department</label><strong>'+esc(data.department_name||r.department_name||"—")+'</strong></div>'+
  '<div><label>Mulai Direview</label><strong>'+esc(date(r.review_started_at))+'</strong></div>'+
- '<div class="ird-reason"><label>Alasan Request</label><p>'+esc(r.reason||"—").replace(/\\n/g,"<br>")+'</p></div></div></section>'+
+ '<div class="ird-reason"><label>Alasan Request</label><p>'+esc(r.reason||"—").replace(/\n/g,"<br>")+'</p></div></div></section>'+
  '<section class="panel ird-panel"><div class="ird-panel-heading"><div><h2>Daftar Item</h2><p>Item dan jumlah yang diminta pemohon.</p></div><span class="ird-count">'+items.length+' jenis item</span></div>'+
  '<div class="table-wrapper"><table class="data-table ird-table"><thead><tr><th>No.</th><th>Item</th><th>UOM</th><th>Diminta</th>'+(stock.length?'<th>Available</th><th>Kekurangan</th>':'')+'</tr></thead>'+
  '<tbody>'+(itemRows||'<tr><td colspan="6" class="empty-state">Tidak ada item.</td></tr>')+'</tbody></table></div>'+
