@@ -422,6 +422,15 @@
               </select>
             </label>
           </div>
+          <div class="um-edit-fields">
+            <label>Password
+              <input id="um-add-password" type="password" minlength="8" maxlength="72" required autocomplete="new-password">
+            </label>
+            <label>Ulangi Password
+              <input id="um-add-confirm" type="password" minlength="8" maxlength="72" required autocomplete="new-password">
+            </label>
+          </div>
+          <label><input id="um-add-show" type="checkbox"> Tampilkan password</label>
           <div class="um-edit-footer">
             <button id="um-add-cancel" type="button" class="btn btn-secondary">Batal</button>
             <button id="um-add-save" type="submit" class="btn btn-primary">Simpan User</button>
@@ -432,26 +441,42 @@
         renderRows();
       });
 
+      view.querySelector("#um-add-show").addEventListener("change", function (event) {
+        const type = event.target.checked ? "text" : "password";
+        view.querySelector("#um-add-password").type = type;
+        view.querySelector("#um-add-confirm").type = type;
+      });
+
       view.querySelector("#um-add-form").addEventListener("submit", async function (event) {
         event.preventDefault();
         const save = view.querySelector("#um-add-save");
         const email = view.querySelector("#um-add-email").value.trim().toLowerCase();
+        const password = view.querySelector("#um-add-password").value;
+        if (password !== view.querySelector("#um-add-confirm").value) {
+          showNotice("Ulangi Password tidak sama dengan Password.", true);
+          return;
+        }
         save.disabled = true;
         save.textContent = "Menyimpan...";
 
         try {
-          const response = await window.WMS_AUTH.client.rpc("wms_admin_add_user", {
-            p_email: email,
-            p_display_name: view.querySelector("#um-add-name").value.trim(),
-            p_role: view.querySelector("#um-add-role").value
+          const response = await window.WMS_AUTH.client.functions.invoke("admin-create-user", {
+            body: {
+              email: email,
+              password: password,
+              display_name: view.querySelector("#um-add-name").value.trim(),
+              role: view.querySelector("#um-add-role").value
+            }
           });
-          if (response.error) throw new Error(response.error.message);
+          if (response.error) {
+            throw new Error("Edge Function admin-create-user gagal dipanggil: " + response.error.message);
+          }
+          if (!response.data || response.data.ok !== true) {
+            throw new Error((response.data && response.data.message) || "Gagal menambahkan user.");
+          }
 
           renderRows();
-          showNotice(
-            "User " + email + " terdaftar. Jika akun login belum ada, buat di Supabase > Authentication > Users dengan email yang sama.",
-            false
-          );
+          showNotice(response.data.message, false);
           loadUsers();
         } catch (error) {
           save.disabled = false;
