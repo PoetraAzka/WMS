@@ -82,44 +82,44 @@
       </div>
 
       <nav class="sidebar-nav" aria-label="Main Navigation">
-        <div class="nav-section-label">Overview</div>
+        <div class="nav-section-label">Ringkasan</div>
         <button class="nav-item active" data-page="dashboard" type="button">
           <span class="nav-icon">◈</span>
           <span>Dashboard</span>
         </button>
 
-        <div class="nav-section-label">Operations</div>
+        <div class="nav-section-label">Operasional</div>
         <button class="nav-item" data-page="master-data" type="button">
           <span class="nav-icon">▤</span>
-          <span>Master Data</span>
+          <span>Data Master</span>
         </button>
         <button class="nav-item" data-page="inventory" type="button">
           <span class="nav-icon">▣</span>
-          <span>Inventory</span>
+          <span>Inventaris</span>
         </button>
         <button class="nav-item" data-page="transactions" type="button">
           <span class="nav-icon">⇄</span>
-          <span>Transactions</span>
+          <span>Transaksi</span>
         </button>
         <button class="nav-item" data-page="assets" type="button">
           <span class="nav-icon">▧</span>
-          <span>Asset Management</span>
+          <span>Manajemen Aset</span>
         </button>
-        <div class="nav-section-label">Item Request</div>
+        <div class="nav-section-label">Permintaan Barang</div>
         <button class="nav-item" data-page="item-request-queue" type="button">
           <span class="nav-icon">▣</span>
-          <span>Request Queue</span>
+          <span>Antrean Permintaan</span>
         </button>
 
 
-        <div class="nav-section-label">System</div>
+        <div class="nav-section-label">Sistem</div>
         <button class="nav-item" data-page="reports" type="button">
           <span class="nav-icon">▥</span>
-          <span>Reports</span>
+          <span>Laporan</span>
         </button>
         <button class="nav-item" data-page="settings" type="button">
           <span class="nav-icon">⚙</span>
-          <span>Settings</span>
+          <span>Pengaturan</span>
         </button>
       </nav>
 
@@ -132,7 +132,7 @@
           </div>
         </div>
         <button id="sidebar-logout-btn" type="button" class="btn btn-secondary btn-block">
-          Logout
+          Keluar
         </button>
       </div>
     </aside>
@@ -154,38 +154,38 @@
   <template id="dashboard-template">
     <section class="page-heading">
       <div>
-        <div class="eyebrow">WAREHOUSE OVERVIEW</div>
+        <div class="eyebrow">RINGKASAN GUDANG</div>
         <h1>Dashboard</h1>
         <p>Monitoring inventory dan asset warehouse.</p>
       </div>
       <div class="heading-actions">
         <span id="dashboard-updated" class="muted">Menunggu data...</span>
-        <button id="refresh-dashboard" class="btn btn-secondary" type="button">↻ Refresh</button>
+        <button id="refresh-dashboard" class="btn btn-secondary" type="button">↻ Muat Ulang</button>
       </div>
     </section>
 
     <section class="metrics-grid">
       <article class="metric-card">
         <div class="metric-icon blue">▤</div>
-        <div class="metric-label">Active Item SKUs</div>
+        <div class="metric-label">SKU Barang Aktif</div>
         <div class="metric-value" id="metric-total-items">0</div>
         <div class="metric-description">WHAT · Barang terdaftar</div>
       </article>
       <article class="metric-card">
         <div class="metric-icon purple">▣</div>
-        <div class="metric-label">Registered Units</div>
+        <div class="metric-label">Unit Terdaftar</div>
         <div class="metric-value" id="metric-tracked-units">0</div>
-        <div class="metric-description">Individual tracked items</div>
+        <div class="metric-description">Barang yang dilacak per unit</div>
       </article>
       <article class="metric-card">
         <div class="metric-icon orange">!</div>
-        <div class="metric-label">Low Stock Items</div>
+        <div class="metric-label">Stok Menipis</div>
         <div class="metric-value" id="metric-low-stock">0</div>
         <div class="metric-description">HOW MUCH · At or below minimum</div>
       </article>
       <article class="metric-card">
         <div class="metric-icon green">◎</div>
-        <div class="metric-label">Assigned Units</div>
+        <div class="metric-label">Unit Dipakai</div>
         <div class="metric-value" id="metric-assigned-units">0</div>
         <div class="metric-description">WHO · Sedang digunakan</div>
       </article>
@@ -195,20 +195,20 @@
       <article class="panel transaction-panel">
         <div class="panel-header">
           <div>
-            <h2>Recent Transactions</h2>
+            <h2>Transaksi Terbaru</h2>
             <p>Aktivitas transaksi warehouse terbaru.</p>
           </div>
-          <span class="panel-tag">Latest 8</span>
+          <span class="panel-tag">8 Terakhir</span>
         </div>
         <div class="table-wrapper">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Document</th>
-                <th>Type</th>
-                <th>Date</th>
+                <th>Dokumen</th>
+                <th>Jenis</th>
+                <th>Tanggal</th>
                 <th>Status</th>
-                <th>Created By</th>
+                <th>Dibuat Oleh</th>
               </tr>
             </thead>
             <tbody id="recent-transactions-body">
@@ -223,7 +223,7 @@
       <article class="panel alert-panel">
         <div class="panel-header">
           <div>
-            <h2>Stock Alerts</h2>
+            <h2>Peringatan Stok</h2>
             <p>Consumable yang perlu diperhatikan.</p>
           </div>
         </div>
@@ -237,7 +237,7 @@
       <article class="panel">
         <div class="panel-header">
           <div>
-            <h2>Inventory Control</h2>
+            <h2>Kontrol Inventaris</h2>
             <p>HOW MUCH &amp; WHERE</p>
           </div>
           <span class="info-icon">▤</span>
@@ -249,7 +249,7 @@
       <article class="panel">
         <div class="panel-header">
           <div>
-            <h2>Asset Accountability</h2>
+            <h2>Akuntabilitas Aset</h2>
             <p>WHAT &amp; WHO</p>
           </div>
           <span class="info-icon">◎</span>
@@ -265,7 +265,7 @@
       <div class="panel">
         <div class="panel-header da-toolbar">
           <div>
-            <h2>Warehouse Analytics</h2>
+            <h2>Analitik Gudang</h2>
             <p>Ringkasan aktivitas transaksi, saldo inventory, dan status asset.</p>
           </div>
           <div class="da-controls">
@@ -275,7 +275,7 @@
               <option value="30" selected>30 hari</option>
               <option value="90">90 hari</option>
             </select>
-            <button type="button" class="btn btn-secondary" data-analytics-refresh>↻ Refresh Analytics</button>
+            <button type="button" class="btn btn-secondary" data-analytics-refresh>↻ Muat Ulang Analitik</button>
           </div>
         </div>
         <div class="da-message" data-analytics-message role="status" aria-live="polite"></div>
@@ -303,7 +303,7 @@
         <article class="panel da-chart-panel">
           <div class="panel-header">
             <div>
-              <h2>Transaction Activity Trend</h2>
+              <h2>Tren Aktivitas Transaksi</h2>
               <p>Jumlah dokumen POSTED per hari berdasarkan jenis transaksi.</p>
             </div>
           </div>
@@ -316,7 +316,7 @@
         <article class="panel da-chart-panel">
           <div class="panel-header">
             <div>
-              <h2>Inventory by Stock Status</h2>
+              <h2>Inventaris per Status Stok</h2>
               <p>Total kuantitas berdasarkan status stok.</p>
             </div>
           </div>
@@ -330,7 +330,7 @@
       <article class="panel da-chart-panel">
         <div class="panel-header">
           <div>
-            <h2>Asset Status Distribution</h2>
+            <h2>Sebaran Status Aset</h2>
             <p>Jumlah unit individual berdasarkan status terkini.</p>
           </div>
         </div>
@@ -347,8 +347,8 @@
   <template id="master-data-template">
     <section class="page-heading">
       <div>
-        <div class="eyebrow">MASTER DATA MANAGEMENT</div>
-        <h1>Master Data</h1>
+        <div class="eyebrow">PENGELOLAAN DATA MASTER</div>
+        <h1>Data Master</h1>
         <p>Kelola identitas barang, satuan, lokasi warehouse, person, dan department.</p>
       </div>
     </section>
@@ -358,22 +358,22 @@
     <section class="panel master-container">
       <div class="master-toolbar">
         <div class="master-tabs">
-          <button class="master-tab active" data-master-tab="categories" type="button">Categories</button>
-          <button class="master-tab" data-master-tab="uom" type="button">Unit of Measurement</button>
-          <button class="master-tab" data-master-tab="locations" type="button">Locations</button>
+          <button class="master-tab active" data-master-tab="categories" type="button">Kategori</button>
+          <button class="master-tab" data-master-tab="uom" type="button">Satuan</button>
+          <button class="master-tab" data-master-tab="locations" type="button">Lokasi</button>
         </div>
         <div class="master-actions">
-          <input type="search" id="master-search" class="master-search" placeholder="Search data..." autocomplete="off">
-          <button type="button" id="master-add-button" class="btn btn-primary">+ Add Category</button>
+          <input type="search" id="master-search" class="master-search" placeholder="Cari data..." autocomplete="off">
+          <button type="button" id="master-add-button" class="btn btn-primary">+ Tambah Kategori</button>
         </div>
       </div>
 
       <div class="master-list-info">
         <div>
-          <strong id="master-list-title">Categories</strong>
+          <strong id="master-list-title">Kategori</strong>
           <span id="master-total" class="master-count">0 records</span>
         </div>
-        <button type="button" id="master-reload" class="btn btn-secondary">↻ Refresh</button>
+        <button type="button" id="master-reload" class="btn btn-secondary">↻ Muat Ulang</button>
       </div>
 
       <div class="table-wrapper">
@@ -392,7 +392,7 @@
       <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="master-modal-title">
         <div class="modal-header">
           <div>
-            <h2 id="master-modal-title">Add Category</h2>
+            <h2 id="master-modal-title">Tambah Kategori</h2>
             <p id="master-modal-description">Masukkan informasi master data.</p>
           </div>
           <button type="button" id="master-modal-close" class="modal-close" aria-label="Close modal">×</button>
@@ -402,8 +402,8 @@
           <input type="hidden" id="master-record-id">
           <div id="master-form-fields"></div>
           <div class="modal-actions">
-            <button type="button" id="master-modal-cancel" class="btn btn-secondary">Cancel</button>
-            <button type="submit" id="master-save-button" class="btn btn-primary">Save</button>
+            <button type="button" id="master-modal-cancel" class="btn btn-secondary">Batal</button>
+            <button type="submit" id="master-save-button" class="btn btn-primary">Simpan</button>
           </div>
         </form>
       </div>

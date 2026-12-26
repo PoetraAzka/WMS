@@ -359,8 +359,8 @@
       reload.disabled = isLoading;
 
       reload.textContent = isLoading
-        ? "Loading..."
-        : "↻ Refresh";
+        ? "Memuat..."
+        : "↻ Muat Ulang";
 
     }
 
@@ -394,9 +394,9 @@
 
     button.type = "button";
     button.dataset.masterTab = "persons";
-    button.textContent = "Persons";
+    button.textContent = "Orang";
     button.classList.remove("active");
-    button.setAttribute("aria-label", "Persons");
+    button.setAttribute("aria-label", "Orang");
 
     reference.parentNode.appendChild(button);
 
@@ -419,9 +419,9 @@
 
     button.type = "button";
     button.dataset.masterTab = "items";
-    button.textContent = "Items";
+    button.textContent = "Barang";
     button.classList.remove("active");
-    button.setAttribute("aria-label", "Items");
+    button.setAttribute("aria-label", "Barang");
 
     reference.parentNode.appendChild(button);
 
@@ -511,13 +511,13 @@
     const config = {
 
       categories: {
-        title: "Categories",
-        button: "+ Add Category",
+        title: "Kategori",
+        button: "+ Tambah Kategori",
         placeholder: "Search category..."
       },
 
       uom: {
-        title: "Unit of Measurement",
+        title: "Satuan",
         button: "+ Add UOM",
         placeholder: "Search UOM..."
       },
@@ -529,13 +529,13 @@
       },
 
       persons: {
-        title: "Persons",
+        title: "Orang",
         button: "+ Add Person",
         placeholder: "Search person..."
       },
 
       items: {
-        title: "Items",
+        title: "Barang",
         button: "+ Add Item",
         placeholder: "Search item..."
       },
@@ -661,7 +661,7 @@
       headers = [
         "Category Code",
         "Category Name",
-        "Description",
+        "Deskripsi",
         "Status",
         "Actions"
       ];
@@ -690,7 +690,7 @@
       headers = [
         "Location Code",
         "Location Name",
-        "Type",
+        "Jenis",
         "Parent Location",
         "Storage Capability",
         "Status",
@@ -724,10 +724,10 @@
       headers = [
         "Item Code",
         "Item Name",
-        "Category",
-        "Item Type",
+        "Kategori",
+        "Jenis Barang",
         "Tracking Method",
-        "Base UOM",
+        "Satuan Dasar",
         "Minimum Stock",
         "Reorder Quantity",
         "Serial Required",
@@ -935,7 +935,7 @@
 
 
       const edit = createActionButton(
-        "Edit",
+        "Ubah",
         "",
         function () {
 
@@ -946,7 +946,7 @@
 
 
       const toggle = createActionButton(
-        isActive ? "Deactivate" : "Activate",
+        isActive ? "Nonaktifkan" : "Aktifkan",
         isActive ? "danger" : "success",
         function () {
 
@@ -1070,7 +1070,7 @@
     }
 
     if (quantity) {
-      return "Quantity";
+      return "Jumlah";
     }
 
     if (individual) {
@@ -1356,7 +1356,7 @@
 
     title.textContent = record
       ? "Edit Category"
-      : "Add Category";
+      : "Tambah Kategori";
 
 
     description.textContent =
@@ -1385,7 +1385,7 @@
       <div class="master-field">
 
         <label for="category-description">
-          Description
+          Deskripsi
         </label>
 
         <textarea
@@ -1707,7 +1707,7 @@
       "category_id",
       "category_name",
       record ? record.category_id : "",
-      "Category"
+      "Kategori"
     );
 
     populateItemReferenceSelect(
@@ -1822,7 +1822,7 @@
 
   function getTrackingMethodLabel(method) {
 
-    if (method === "QUANTITY") return "Quantity";
+    if (method === "QUANTITY") return "Jumlah";
     if (method === "INDIVIDUAL") return "Individual Unit";
     return method || "-";
 
@@ -1936,7 +1936,7 @@
       <div class="master-field">
 
         <label for="location-notes">
-          Notes
+          Catatan
         </label>
 
         <textarea
@@ -2283,7 +2283,7 @@
     saveButton.disabled = true;
 
     saveButton.textContent =
-      "Saving...";
+      "Menyimpan...";
 
 
     const runner = google.script.run
@@ -2295,7 +2295,7 @@
 
         saveButton.disabled = false;
 
-        saveButton.textContent = "Save";
+        saveButton.textContent = "Simpan";
 
 
         if (!result || !result.ok) {
@@ -2352,7 +2352,7 @@
 
         saveButton.disabled = false;
 
-        saveButton.textContent = "Save";
+        saveButton.textContent = "Simpan";
 
 
         // Error remains inside the modal.
@@ -2770,13 +2770,13 @@
 
   function getActiveMasterLabel() {
 
-    if (activeTab === "categories") return "Category";
+    if (activeTab === "categories") return "Kategori";
 
     if (activeTab === "uom") return "UOM";
 
-    if (activeTab === "locations") return "Location";
+    if (activeTab === "locations") return "Lokasi";
 
-    if (activeTab === "items") return "Item";
+    if (activeTab === "items") return "Barang";
 
     if (activeTab === "departments") return "Department";
 
@@ -2787,13 +2787,13 @@
 
   function getMasterLabelByType(type) {
 
-    if (type === "CATEGORY") return "Category";
+    if (type === "CATEGORY") return "Kategori";
 
     if (type === "UOM") return "UOM";
 
-    if (type === "LOCATION") return "Location";
+    if (type === "LOCATION") return "Lokasi";
 
-    if (type === "ITEM") return "Item";
+    if (type === "ITEM") return "Barang";
 
     if (type === "DEPARTMENT") return "Department";
 
