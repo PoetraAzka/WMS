@@ -157,18 +157,18 @@
 
     renderTrend(root, trend);
     renderBars(root.querySelector("[data-stock-chart]"), stock, "quantity", {
-      AVAILABLE: "Available",
-      RESERVED: "Reserved",
-      QUARANTINE: "Quarantine",
-      IN_TRANSIT: "In Transit"
+      AVAILABLE: "Tersedia",
+      RESERVED: "Dicadangkan",
+      QUARANTINE: "Karantina",
+      IN_TRANSIT: "Dalam Perjalanan"
     }, "Belum ada saldo inventory.");
 
     renderBars(root.querySelector("[data-unit-chart]"), units, "units", {
-      IN_STOCK: "In Stock",
-      ASSIGNED: "Assigned",
-      IN_REPAIR: "In Repair",
-      LOST: "Lost",
-      DISPOSED: "Disposed"
+      IN_STOCK: "Di Gudang",
+      ASSIGNED: "Dipakai",
+      IN_REPAIR: "Diperbaiki",
+      LOST: "Hilang",
+      DISPOSED: "Dimusnahkan"
     }, "Belum ada unit terdaftar.");
 
     const totalTransactions = trend.reduce((sum, row) => sum + number(row.total), 0);
@@ -215,7 +215,7 @@
     } finally {
       if (currentRequest === requestId && root.isConnected) {
         button.disabled = false;
-        button.textContent = "↻ Refresh Analytics";
+        button.textContent = "↻ Muat Ulang Analitik";
       }
     }
   }

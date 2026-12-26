@@ -30,7 +30,7 @@
       <section class="page-heading">
         <div>
           <div class="eyebrow">SYSTEM SETTINGS</div>
-          <h1>User Management</h1>
+          <h1>Manajemen Pengguna</h1>
           <p>Kelola akun, role, dan status akses pengguna WMS.</p>
         </div>
       </section>
@@ -46,14 +46,14 @@
             </select>
             <select id="um-status-filter" class="um-select" aria-label="Filter status">
               <option value="">Semua Status</option>
-              <option value="ACTIVE">Active</option>
+              <option value="ACTIVE">Aktif</option>
               <option value="INVITED">Invited</option>
               <option value="DISABLED">Disabled</option>
               <option value="EXPIRED">Expired</option>
             </select>
           </div>
           <button id="um-add" type="button" class="btn btn-primary">+ Tambah User</button>
-          <button id="um-refresh" type="button" class="btn btn-secondary">↻ Refresh</button>
+          <button id="um-refresh" type="button" class="btn btn-secondary">↻ Muat Ulang</button>
         </div>
         <div id="um-notice" class="um-notice hidden" role="status" aria-live="polite"></div>
         <div id="um-view"></div>
@@ -225,11 +225,11 @@
       const editButton = document.createElement("button");
       editButton.type = "button";
       editButton.className = "btn btn-primary";
-      editButton.textContent = "Edit User";
+      editButton.textContent = "Ubah Pengguna";
       const statusButton = document.createElement("button");
       statusButton.type = "button";
       statusButton.className = user.status === "ACTIVE" ? "btn btn-secondary" : "btn btn-primary";
-      statusButton.textContent = user.status === "ACTIVE" ? "Deactivate User" : "Activate User";
+      statusButton.textContent = user.status === "ACTIVE" ? "Nonaktifkan Pengguna" : "Aktifkan Pengguna";
       statusButton.disabled = !["ACTIVE", "DISABLED"].includes(user.status);
       actionsHeader.append(actionsTitle, editButton, statusButton);
       const editPanel = document.createElement("div");
@@ -247,7 +247,7 @@
           .withSuccessHandler(function (result) {
             if (!result || result.ok !== true) {
               statusButton.disabled = false;
-              statusButton.textContent = nextActive ? "Activate User" : "Deactivate User";
+              statusButton.textContent = nextActive ? "Aktifkan Pengguna" : "Nonaktifkan Pengguna";
               showNotice((result && result.message) || "Perubahan status gagal.", true);
               return;
             }
@@ -256,7 +256,7 @@
           })
           .withFailureHandler(function (error) {
             statusButton.disabled = false;
-            statusButton.textContent = nextActive ? "Activate User" : "Deactivate User";
+            statusButton.textContent = nextActive ? "Aktifkan Pengguna" : "Nonaktifkan Pengguna";
             showNotice(error && error.message ? error.message : "Gagal mengubah status akun.", true);
           })
           .setUserActive({ email: user.email, is_active: nextActive });
@@ -371,7 +371,7 @@
       google.script.run
         .withSuccessHandler(function (result) {
           refresh.disabled = false;
-          refresh.textContent = "↻ Refresh";
+          refresh.textContent = "↻ Muat Ulang";
           if (!result || result.ok !== true || !Array.isArray(result.users)) {
             allUsers = [];
             renderRows();
@@ -389,7 +389,7 @@
         })
         .withFailureHandler(function (error) {
           refresh.disabled = false;
-          refresh.textContent = "↻ Refresh";
+          refresh.textContent = "↻ Muat Ulang";
           allUsers = [];
           renderRows();
           showNotice(error && error.message ? error.message : "Gagal memuat daftar pengguna.", true);

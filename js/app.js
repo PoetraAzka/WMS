@@ -45,7 +45,7 @@
 
     "master-data": {
 
-      title: "Master Data",
+      title: "Data Master",
 
       icon: "▤",
 
@@ -57,7 +57,7 @@
 
     "inventory": {
 
-      title: "Inventory Management",
+      title: "Manajemen Inventaris",
 
       icon: "▣",
 
@@ -69,7 +69,7 @@
 
     "transactions": {
 
-      title: "Inventory Transactions",
+      title: "Transaksi Inventaris",
 
       icon: "⇄",
 
@@ -79,7 +79,7 @@
     },
 
     "quick-issue": {
-      title: "Quick Issue",
+      title: "Pengeluaran Cepat",
       icon: "⇢",
       description: "Pengeluaran cepat untuk item Quantity tanpa Serial Required."
     },
@@ -87,7 +87,7 @@
 
     "assets": {
 
-      title: "Asset Management",
+      title: "Manajemen Aset",
 
       icon: "▧",
 
@@ -96,12 +96,12 @@
 
     },
     "item-request-queue": {
-      title: "Request Queue",
+      title: "Antrean Permintaan",
       icon: "▣",
       description: "Antrean permintaan barang dari seluruh department."
     },
     "item-request-detail": {
-      title: "Request Detail",
+      title: "Detail Permintaan",
       icon: "▣",
       description: "Detail permintaan barang dan pemeriksaan ketersediaan stok."
     },
@@ -109,7 +109,7 @@
 
     "reports": {
 
-      title: "Reports",
+      title: "Laporan",
 
       icon: "▥",
 
@@ -121,7 +121,7 @@
 
     "settings": {
 
-      title: "System Settings",
+      title: "Pengaturan Sistem",
 
       icon: "⚙",
 
@@ -766,7 +766,7 @@
       refreshButton.disabled = true;
 
       refreshButton.textContent =
-        "Loading...";
+        "Memuat...";
 
     }
 
@@ -808,7 +808,7 @@
           refreshButton.disabled = false;
 
           refreshButton.textContent =
-            "↻ Refresh";
+            "↻ Muat Ulang";
 
         }
 
@@ -846,7 +846,7 @@
           refreshButton.disabled = false;
 
           refreshButton.textContent =
-            "↻ Refresh";
+            "↻ Muat Ulang";
 
         }
 
@@ -1362,10 +1362,10 @@
   };
 
   const inventoryStockStatusLabels = {
-    AVAILABLE: "Available",
-    RESERVED: "Reserved",
-    QUARANTINE: "Quarantine",
-    IN_TRANSIT: "In Transit"
+    AVAILABLE: "Tersedia",
+    RESERVED: "Dicadangkan",
+    QUARANTINE: "Karantina",
+    IN_TRANSIT: "Dalam Perjalanan"
   };
 
   function renderInventoryPage() {
@@ -1383,10 +1383,10 @@
         <div class="wms-inv-heading">
           <div>
             <div class="wms-inv-eyebrow">STOCK CONTROL</div>
-            <h1>Inventory Management</h1>
+            <h1>Manajemen Inventaris</h1>
             <p>Pantau jumlah stok Consumable berdasarkan item, lokasi penyimpanan, dan status stok. Halaman ini hanya untuk monitoring.</p>
           </div>
-          <button type="button" class="wms-inv-button" id="inv-refresh">↻ Refresh</button>
+          <button type="button" class="wms-inv-button" id="inv-refresh">↻ Muat Ulang</button>
         </div>
 
         <div id="inv-error" class="wms-inv-alert hidden" role="alert"></div>
@@ -1437,7 +1437,7 @@
                 <tr>
                   <th>Item Code</th>
                   <th>Item Name</th>
-                  <th>Base UOM</th>
+                  <th>Satuan Dasar</th>
                   <th class="num">Available</th>
                   <th class="num">Reserved</th>
                   <th class="num">Quarantine</th>
@@ -1468,10 +1468,10 @@
               </select>
               <select id="inv-status-filter" aria-label="Filter stock status">
                 <option value="ALL">All Stock Statuses</option>
-                <option value="AVAILABLE">Available</option>
-                <option value="RESERVED">Reserved</option>
-                <option value="QUARANTINE">Quarantine</option>
-                <option value="IN_TRANSIT">In Transit</option>
+                <option value="AVAILABLE">Tersedia</option>
+                <option value="RESERVED">Dicadangkan</option>
+                <option value="QUARANTINE">Karantina</option>
+                <option value="IN_TRANSIT">Dalam Perjalanan</option>
               </select>
             </div>
           </div>
@@ -1481,8 +1481,8 @@
                 <tr>
                   <th>Item Code</th>
                   <th>Item Name</th>
-                  <th>Location</th>
-                  <th>Stock Status</th>
+                  <th>Lokasi</th>
+                  <th>Status Stok</th>
                   <th class="num">Quantity on Hand</th>
                   <th>Last Updated</th>
                 </tr>
@@ -1509,10 +1509,10 @@
                 <tr>
                   <th>Posted At</th>
                   <th>Transaction No.</th>
-                  <th>Type</th>
-                  <th>Item</th>
-                  <th>Location</th>
-                  <th>Stock Status</th>
+                  <th>Jenis</th>
+                  <th>Barang</th>
+                  <th>Lokasi</th>
+                  <th>Status Stok</th>
                   <th class="num">Quantity Change</th>
                   <th>Posted By</th>
                 </tr>
@@ -1654,7 +1654,7 @@
     }
     if (refreshButton) {
       refreshButton.disabled = true;
-      refreshButton.textContent = "Loading...";
+      refreshButton.textContent = "Memuat...";
     }
     if (error) {
       error.textContent = "";
@@ -1738,7 +1738,7 @@
     if (loading) loading.classList.add("hidden");
     if (refreshButton) {
       refreshButton.disabled = false;
-      refreshButton.textContent = "↻ Refresh";
+      refreshButton.textContent = "↻ Muat Ulang";
     }
 
   }
@@ -2146,10 +2146,10 @@
 
 
   const stockStatusLabels = {
-    AVAILABLE: "Available",
-    RESERVED: "Reserved",
-    QUARANTINE: "Quarantine",
-    IN_TRANSIT: "In Transit"
+    AVAILABLE: "Tersedia",
+    RESERVED: "Dicadangkan",
+    QUARANTINE: "Karantina",
+    IN_TRANSIT: "Dalam Perjalanan"
   };
 
 
@@ -2170,15 +2170,15 @@
         <div class="wms-tx-heading">
           <div>
             <div class="wms-tx-eyebrow">INVENTORY OPERATIONS</div>
-            <h1>Inventory Transactions</h1>
+            <h1>Transaksi Inventaris</h1>
             <p>Simpan sebagai Draft untuk dilanjutkan nanti, atau Save &amp; Post untuk langsung memperbarui stok. Mendukung item Quantity Tracking.</p>
           </div>
           <div class="wms-tx-heading-actions">
             <button type="button" class="wms-tx-button secondary" id="tx-quick-issue">
-              <span aria-hidden="true">⇢</span> Quick Issue
+              <span aria-hidden="true">⇢</span> Pengeluaran Cepat
             </button>
             <button type="button" class="wms-tx-button secondary" id="tx-refresh">
-              <span aria-hidden="true">↻</span> Refresh
+              <span aria-hidden="true">↻</span> Muat Ulang
             </button>
             <button type="button" class="wms-tx-button primary" id="tx-new">
               <span aria-hidden="true">＋</span> New Transaction
@@ -2243,12 +2243,12 @@
               <thead>
                 <tr>
                   <th>Transaction No.</th>
-                  <th>Date</th>
-                  <th>Type</th>
+                  <th>Tanggal</th>
+                  <th>Jenis</th>
                   <th>Reference</th>
-                  <th>Purpose</th>
+                  <th>Keperluan</th>
                   <th>Status</th>
-                  <th>Action</th>
+                  <th>Aksi</th>
                 </tr>
               </thead>
               <tbody id="tx-table-body">
@@ -2276,8 +2276,8 @@
                 <tr>
                   <th>Item Code</th>
                   <th>Item Name</th>
-                  <th>Location</th>
-                  <th>Stock Status</th>
+                  <th>Lokasi</th>
+                  <th>Status Stok</th>
                   <th class="number">Quantity on Hand</th>
                   <th>Updated</th>
                 </tr>
@@ -2323,21 +2323,21 @@
               </label>
 
               <label class="wms-tx-field">
-                <span>Requester</span>
+                <span>Pemohon</span>
                 <select id="tx-form-requester">
-                  <option value="">-- Optional --</option>
+                  <option value="">-- Opsional --</option>
                 </select>
               </label>
 
               <label class="wms-tx-field">
                 <span>Receiver / Custodian</span>
                 <select id="tx-form-receiver">
-                  <option value="">-- Optional --</option>
+                  <option value="">-- Opsional --</option>
                 </select>
               </label>
 
               <label class="wms-tx-field">
-                <span>Reference No.</span>
+                <span>No. Referensi</span>
                 <input id="tx-form-reference" type="text" maxlength="100" placeholder="Nomor DO / form / dokumen">
               </label>
 
@@ -2347,12 +2347,12 @@
               </label>
 
               <label class="wms-tx-field full">
-                <span>Purpose</span>
+                <span>Keperluan</span>
                 <input id="tx-form-purpose" type="text" maxlength="250" placeholder="Tujuan transaksi">
               </label>
 
               <label class="wms-tx-field full">
-                <span>Notes</span>
+                <span>Catatan</span>
                 <textarea id="tx-form-notes" rows="2" maxlength="1000" placeholder="Catatan tambahan..."></textarea>
               </label>
             </div>
@@ -2372,10 +2372,10 @@
             <div id="tx-detail-lines" class="wms-tx-detail-lines"></div>
 
             <div class="wms-tx-modal-footer">
-              <button type="button" class="wms-tx-button secondary" id="tx-cancel-create">Close</button>
+              <button type="button" class="wms-tx-button secondary" id="tx-cancel-create">Tutup</button>
               <div class="wms-tx-save-actions">
-                <button type="button" class="wms-tx-button secondary" id="tx-save-draft">Save Draft</button>
-                <button type="button" class="wms-tx-button primary" id="tx-save-post">Save &amp; Post</button>
+                <button type="button" class="wms-tx-button secondary" id="tx-save-draft">Simpan Draft</button>
+                <button type="button" class="wms-tx-button primary" id="tx-save-post">Simpan &amp; Posting</button>
               </div>
             </div>
           </form>
@@ -2634,7 +2634,7 @@
 
     if (refreshButton) {
       refreshButton.disabled = true;
-      refreshButton.textContent = "Loading...";
+      refreshButton.textContent = "Memuat...";
     }
 
     if (error) {
@@ -2721,7 +2721,7 @@
 
     if (refreshButton) {
       refreshButton.disabled = false;
-      refreshButton.textContent = "↻ Refresh";
+      refreshButton.textContent = "↻ Muat Ulang";
     }
 
   }
@@ -2828,7 +2828,7 @@
       const viewButton = document.createElement("button");
       viewButton.type = "button";
       viewButton.className = "wms-tx-row-action";
-      viewButton.textContent = "Details";
+      viewButton.textContent = "Detail";
       viewButton.addEventListener("click", function() {
         openTransactionDetails(transaction.transaction_id);
       });
@@ -2934,7 +2934,7 @@
 
     const placeholder = document.createElement("option");
     placeholder.value = "";
-    placeholder.textContent = "-- Optional --";
+    placeholder.textContent = "-- Opsional --";
     select.appendChild(placeholder);
 
     persons.forEach(function(person) {
@@ -3041,7 +3041,7 @@
       });
 
       const uomName = item
-        ? (transactionUiState.uomById[item.base_uom_id] || "Base UOM")
+        ? (transactionUiState.uomById[item.base_uom_id] || "Satuan Dasar")
         : "Pilih item terlebih dahulu";
 
       const locationControls = buildTransactionLocationControls(line, type);
@@ -3054,23 +3054,23 @@
       wrapper.innerHTML = `
         <div class="wms-tx-line-top">
           <strong>Item Line ${index + 1}</strong>
-          <button type="button" class="wms-tx-remove-line" data-remove-line="${line.id}">Remove</button>
+          <button type="button" class="wms-tx-remove-line" data-remove-line="${line.id}">Hapus</button>
         </div>
 
         <div class="wms-tx-line-grid three">
           <label class="wms-tx-line-field">
-            <span>Item *</span>
+            <span>Barang *</span>
             <select data-line-field="item_id" required>
-              <option value="">-- Select Item --</option>
+              <option value="">-- Pilih Barang --</option>
               ${itemOptions}
             </select>
           </label>
           <label class="wms-tx-line-field">
-            <span>Quantity *</span>
+            <span>Jumlah *</span>
             <input data-line-field="quantity" type="number" min="0.000001" step="any" required value="${escapeTransactionHtml(line.quantity)}" placeholder="0">
           </label>
           <div class="wms-tx-line-field">
-            <span>Base UOM</span>
+            <span>Satuan Dasar</span>
             <input type="text" readonly value="${escapeTransactionHtml(uomName)}">
           </div>
         </div>
@@ -3082,11 +3082,11 @@
 
         <div class="wms-tx-line-meta">
           <label class="wms-tx-line-field">
-            <span>Condition Status</span>
+            <span>Kondisi</span>
             <input data-line-field="condition_status" type="text" maxlength="60" value="${escapeTransactionHtml(line.condition_status)}" placeholder="Contoh: GOOD / DAMAGED">
           </label>
           <label class="wms-tx-line-field">
-            <span>Unit Cost (optional)</span>
+            <span>Harga Satuan (opsional)</span>
             <input data-line-field="unit_cost" type="number" min="0" step="any" value="${escapeTransactionHtml(line.unit_cost)}" placeholder="0">
           </label>
         </div>
@@ -3121,7 +3121,7 @@
         <label class="wms-tx-line-field">
           <span>${label} *</span>
           <select data-line-field="${field}" required>
-            <option value="">-- Select Location --</option>
+            <option value="">-- Pilih Lokasi --</option>
             ${options}
           </select>
         </label>
@@ -3129,16 +3129,16 @@
     };
 
     if (type === "RECEIVING" || type === "RETURN") {
-      return makeSelect("to_location_id", "To Location", line.to_location_id);
+      return makeSelect("to_location_id", "Lokasi Tujuan", line.to_location_id);
     }
 
     if (type === "ISSUE") {
-      return makeSelect("from_location_id", "From Location", line.from_location_id);
+      return makeSelect("from_location_id", "Lokasi Asal", line.from_location_id);
     }
 
     if (type === "TRANSFER") {
-      return makeSelect("from_location_id", "From Location", line.from_location_id) +
-        makeSelect("to_location_id", "To Location", line.to_location_id);
+      return makeSelect("from_location_id", "Lokasi Asal", line.from_location_id) +
+        makeSelect("to_location_id", "Lokasi Tujuan", line.to_location_id);
     }
 
     const directionOptions = `
@@ -3153,7 +3153,7 @@
 
     return directionOptions + makeSelect(
       "adjustment_location_id",
-      "Location",
+      "Lokasi",
       line.adjustment_direction === "REMOVE" ? line.from_location_id : line.to_location_id
     );
 
@@ -3182,7 +3182,7 @@
     if (type === "ISSUE") {
       return `
         <div class="wms-tx-line-field">
-          <span>From Stock Status</span>
+          <span>Status Stok Asal</span>
           <input type="text" readonly value="Available">
           <small>Issue hanya mengurangi stok AVAILABLE.</small>
         </div>
@@ -3190,8 +3190,8 @@
     }
 
     if (type === "TRANSFER") {
-      return makeSelect("from_stock_status", "From Status", line.from_stock_status) +
-        makeSelect("to_stock_status", "To Status", line.to_stock_status);
+      return makeSelect("from_stock_status", "Status Asal", line.from_stock_status) +
+        makeSelect("to_stock_status", "Status Tujuan", line.to_stock_status);
     }
 
     if (type === "ADJUSTMENT") {
@@ -3201,10 +3201,10 @@
       const field = line.adjustment_direction === "REMOVE"
         ? "from_stock_status"
         : "to_stock_status";
-      return makeSelect(field, "Stock Status", selected);
+      return makeSelect(field, "Status Stok", selected);
     }
 
-    return makeSelect("to_stock_status", "To Stock Status", line.to_stock_status);
+    return makeSelect("to_stock_status", "Status Stok Tujuan", line.to_stock_status);
 
   }
 
@@ -3450,14 +3450,14 @@
 
     if (draftButton) {
       draftButton.disabled = isSaving;
-      draftButton.textContent = isSaving && stage === "DRAFT" ? "Saving..." : "Save Draft";
+      draftButton.textContent = isSaving && stage === "DRAFT" ? "Menyimpan..." : "Simpan Draft";
     }
 
     if (postButton) {
       postButton.disabled = isSaving;
       postButton.textContent = isSaving && (stage === "CREATE_FOR_POST" || stage === "POST")
-        ? (stage === "POST" ? "Posting..." : "Saving Draft...")
-        : "Save & Post";
+        ? (stage === "POST" ? "Memposting..." : "Saving Draft...")
+        : "Simpan & Posting";
     }
 
     if (closeButton) closeButton.disabled = isSaving;
@@ -3593,7 +3593,7 @@
     table.className = "wms-tx-table";
     table.innerHTML = `
       <thead><tr>
-        <th>Line</th><th>Item</th><th>Quantity</th><th>From</th><th>To</th><th>Stock Status</th><th>Unit Cost</th>
+        <th>Line</th><th>Barang</th><th>Jumlah</th><th>Dari</th><th>Ke</th><th>Status Stok</th><th>Unit Cost</th>
       </tr></thead>
       <tbody></tbody>
     `;
@@ -3632,7 +3632,7 @@
     const actions = document.getElementById("tx-view-actions");
     actions.replaceChildren();
 
-    const closeButton = makeTransactionButton("Close", "secondary", closeTransactionViewModal);
+    const closeButton = makeTransactionButton("Tutup", "secondary", closeTransactionViewModal);
     actions.appendChild(closeButton);
 
     if (status === "DRAFT" || status === "POSTING") {
@@ -3956,7 +3956,7 @@
         <div class="wms-qi-heading">
           <div>
             <div class="wms-qi-eyebrow">FAST INVENTORY OPERATIONS</div>
-            <h1>Quick Issue</h1>
+            <h1>Pengeluaran Cepat</h1>
             <p>Alur kasir: scan item, masukkan jumlah, tekan Enter. Ulangi untuk item berikutnya, lalu simpan dan posting.</p>
           </div>
           <button type="button" class="wms-qi-button secondary" id="qi-back">← Inventory Transactions</button>
@@ -4007,7 +4007,7 @@
               <div><span>Total Quantity</span><strong id="qi-total-quantity">0</strong></div>
             </div>
             <label class="wms-qi-remark"><span>Remark / Nama Penerima</span><textarea id="qi-remark" rows="3" maxlength="1000" placeholder="Nama penerima atau catatan pengeluaran..."></textarea></label>
-            <button type="button" class="wms-qi-button primary checkout" id="qi-submit" disabled>Save &amp; Post Issue</button>
+            <button type="button" class="wms-qi-button primary checkout" id="qi-submit" disabled>Simpan &amp; Posting Pengeluaran</button>
             <p class="wms-qi-note">Quick Issue hanya untuk item Quantity tanpa Serial Required dan hanya mengurangi stok AVAILABLE.</p>
           </aside>
         </div>
@@ -4334,7 +4334,7 @@
         qty.textContent = formatTransactionNumber(line.quantity);
         const remove = document.createElement("button");
         remove.type = "button";
-        remove.textContent = "REMOVE";
+        remove.textContent = "HAPUS";
         remove.dataset.qiRemove = line.key;
         row.appendChild(info);
         row.appendChild(qty);
@@ -4362,7 +4362,7 @@
       transaction_type: "ISSUE",
       issue_mode: "QUICK",
       transaction_date: getTodayIsoDate(),
-      purpose: "Quick Issue",
+      purpose: "Pengeluaran Cepat",
       notes: String(document.getElementById("qi-remark").value || "").trim(),
       details: quickIssueUiState.cart.map(function(line) {
         return {
@@ -4419,7 +4419,7 @@
     renderQuickIssueCart();
     loadQuickIssueCatalog(false);
     showQuickIssueError(
-      "Draft " + (transactionNo || "Quick Issue") + " tersimpan, tetapi posting belum terkonfirmasi" +
+      "Draft " + (transactionNo || "Pengeluaran Cepat") + " tersimpan, tetapi posting belum terkonfirmasi" +
       (detail ? ": " + detail : ".") +
       " Cek statusnya di Inventory Transactions dan post dari sana. Jangan input ulang."
     );
@@ -4432,8 +4432,8 @@
     if (submit) {
       submit.disabled = saving || !quickIssueUiState.cart.length;
       submit.textContent = saving
-        ? (stage === "POST" ? "Posting..." : "Creating Draft...")
-        : "Save & Post Issue";
+        ? (stage === "POST" ? "Memposting..." : "Creating Draft...")
+        : "Simpan & Posting Pengeluaran";
     }
     const back = document.getElementById("qi-back");
     if (back) back.disabled = saving;
@@ -4484,18 +4484,18 @@
   };
 
   const assetStatusLabels = {
-    IN_STOCK: "In Stock",
-    ASSIGNED: "Assigned",
-    IN_REPAIR: "In Repair",
-    LOST: "Lost",
-    DISPOSED: "Disposed"
+    IN_STOCK: "Di Gudang",
+    ASSIGNED: "Dipakai",
+    IN_REPAIR: "Diperbaiki",
+    LOST: "Hilang",
+    DISPOSED: "Dimusnahkan"
   };
 
   const assetConditionLabels = {
-    GOOD: "Good",
-    MINOR_DAMAGE: "Minor Damage",
-    DAMAGED: "Damaged",
-    BROKEN: "Broken"
+    GOOD: "Baik",
+    MINOR_DAMAGE: "Rusak Ringan",
+    DAMAGED: "Rusak",
+    BROKEN: "Rusak Berat"
   };
 
   function renderAssetManagementPage() {
@@ -4520,11 +4520,11 @@
         <div class="wms-asset-heading">
           <div>
             <div class="wms-asset-eyebrow">INDIVIDUAL UNIT CONTROL</div>
-            <h1>Asset Management</h1>
+            <h1>Manajemen Aset</h1>
             <p>Kelola Non-Consumable dan Fixed Asset per unit, termasuk lokasi, custodian, kondisi, dan riwayat pergerakannya.</p>
           </div>
           <div class="wms-asset-heading-actions">
-            <button type="button" class="wms-asset-btn secondary" id="asset-refresh">↻ Refresh</button>
+            <button type="button" class="wms-asset-btn secondary" id="asset-refresh">↻ Muat Ulang</button>
             <button type="button" class="wms-asset-btn primary" id="asset-receive">＋ Receive Units</button>
           </div>
         </div>
@@ -4554,16 +4554,16 @@
 
         <section class="wms-asset-panel">
           <div class="wms-asset-panel-head">
-            <div><h2>Registered Units</h2><p>Setiap baris mewakili satu unit individual. Pilih unit untuk mencetak label QR, atau buka Details untuk melihat informasi lengkap.</p></div>
+            <div><h2>Unit Terdaftar</h2><p>Setiap baris mewakili satu unit individual. Pilih unit untuk mencetak label QR, atau buka Details untuk melihat informasi lengkap.</p></div>
             <div class="wms-asset-filters">
               <input type="search" id="asset-search" placeholder="Search unit, item, serial, asset tag..." autocomplete="off">
               <select id="asset-status-filter" aria-label="Filter unit status">
                 <option value="ALL">All Unit Statuses</option>
-                <option value="IN_STOCK">In Stock</option>
-                <option value="ASSIGNED">Assigned</option>
-                <option value="IN_REPAIR">In Repair</option>
-                <option value="LOST">Lost</option>
-                <option value="DISPOSED">Disposed</option>
+                <option value="IN_STOCK">Di Gudang</option>
+                <option value="ASSIGNED">Dipakai</option>
+                <option value="IN_REPAIR">Diperbaiki</option>
+                <option value="LOST">Hilang</option>
+                <option value="DISPOSED">Dimusnahkan</option>
               </select>
               <select id="asset-location-filter" aria-label="Filter current location"><option value="ALL">All Locations</option></select>
             </div>
@@ -4575,7 +4575,7 @@
           <div class="wms-asset-table-wrap">
             <table class="wms-asset-table">
               <thead><tr>
-                <th class="wms-asset-select-cell">Select</th><th>Unit Code</th><th>Item</th><th>Serial / Asset Tag</th><th>Location</th><th>Custodian</th><th>Status</th><th>Condition</th><th>Action</th>
+                <th class="wms-asset-select-cell">Select</th><th>Unit Code</th><th>Barang</th><th>Serial / Asset Tag</th><th>Lokasi</th><th>Pemegang</th><th>Status</th><th>Kondisi</th><th>Aksi</th>
               </tr></thead>
               <tbody id="asset-unit-body"><tr><td colspan="9" class="wms-asset-empty">Memuat data...</td></tr></tbody>
             </table>
@@ -4590,7 +4590,7 @@
           </div>
           <div class="wms-asset-table-wrap">
             <table class="wms-asset-table movement-table">
-              <thead><tr><th>Moved At</th><th>Movement No.</th><th>Unit</th><th>Movement Type</th><th>From</th><th>To</th><th>Status</th><th>Reason</th><th>Recorded By</th></tr></thead>
+              <thead><tr><th>Waktu Pindah</th><th>No. Pergerakan</th><th>Unit</th><th>Movement Type</th><th>Dari</th><th>Ke</th><th>Status</th><th>Alasan</th><th>Recorded By</th></tr></thead>
               <tbody id="asset-movement-body"><tr><td colspan="9" class="wms-asset-empty">Belum ada pergerakan unit.</td></tr></tbody>
             </table>
           </div>
@@ -4604,16 +4604,16 @@
             <form id="asset-receive-form">
               <div id="asset-receive-error" class="wms-asset-alert error hidden" role="alert"></div>
               <div class="wms-asset-form-grid">
-                <label class="wms-asset-field"><span>Item *</span><select id="asset-receive-item" required></select></label>
+                <label class="wms-asset-field"><span>Barang *</span><select id="asset-receive-item" required></select></label>
                 <label class="wms-asset-field"><span>Receiving Location *</span><select id="asset-receive-location" required></select></label>
                 <label class="wms-asset-field"><span>Received By</span><select id="asset-receive-person"></select></label>
-                <label class="wms-asset-field"><span>Acquisition Date</span><input type="date" id="asset-acquisition-date"></label>
+                <label class="wms-asset-field"><span>Tanggal Perolehan</span><input type="date" id="asset-acquisition-date"></label>
                 <label class="wms-asset-field"><span>Acquisition Cost (per unit)</span><input type="number" min="0" step="0.01" id="asset-acquisition-cost" placeholder="0"></label>
-                <label class="wms-asset-field"><span>Warranty Expiry</span><input type="date" id="asset-warranty-expiry"></label>
-                <label class="wms-asset-field"><span>Condition</span><select id="asset-receive-condition"><option value="GOOD">Good</option><option value="MINOR_DAMAGE">Minor Damage</option><option value="DAMAGED">Damaged</option><option value="BROKEN">Broken</option></select></label>
-                <label class="wms-asset-field"><span>Reference No.</span><input type="text" id="asset-receive-reference" maxlength="100" placeholder="Nomor DO / dokumen Gudang Pusat"></label>
+                <label class="wms-asset-field"><span>Garansi Berakhir</span><input type="date" id="asset-warranty-expiry"></label>
+                <label class="wms-asset-field"><span>Kondisi</span><select id="asset-receive-condition"><option value="GOOD">Baik</option><option value="MINOR_DAMAGE">Rusak Ringan</option><option value="DAMAGED">Rusak</option><option value="BROKEN">Rusak Berat</option></select></label>
+                <label class="wms-asset-field"><span>No. Referensi</span><input type="text" id="asset-receive-reference" maxlength="100" placeholder="Nomor DO / dokumen Gudang Pusat"></label>
                 <label class="wms-asset-field full"><span>Receiving Reason *</span><input type="text" id="asset-receive-reason" maxlength="250" required value="Penerimaan unit dari Gudang Pusat"></label>
-                <label class="wms-asset-field full"><span>Notes</span><textarea id="asset-receive-notes" rows="2" maxlength="1000" placeholder="Catatan penerimaan..."></textarea></label>
+                <label class="wms-asset-field full"><span>Catatan</span><textarea id="asset-receive-notes" rows="2" maxlength="1000" placeholder="Catatan penerimaan..."></textarea></label>
               </div>
               <div class="wms-asset-unit-entry-head wms-asset-unit-entry-import-head">
                 <div><h3>Unit Identification</h3><p id="asset-serial-hint">Serial Number mengikuti aturan Serial Required pada Item Master.</p></div>
@@ -4626,7 +4626,7 @@
               </div>
               <div id="asset-unit-import-preview" class="wms-unit-xlsx-preview" hidden></div>
               <div id="asset-receive-rows" class="wms-asset-unit-entry-list"></div>
-              <div class="wms-asset-modal-actions"><button type="button" class="wms-asset-btn secondary" data-asset-close="receive">Cancel</button><button type="submit" class="wms-asset-btn primary" id="asset-receive-submit">Receive &amp; Register Units</button></div>
+              <div class="wms-asset-modal-actions"><button type="button" class="wms-asset-btn secondary" data-asset-close="receive">Batal</button><button type="submit" class="wms-asset-btn primary" id="asset-receive-submit">Terima &amp; Daftarkan Unit</button></div>
             </form>
           </div>
         </div>
@@ -4635,7 +4635,7 @@
           <div class="wms-asset-modal-card wide">
             <div class="wms-asset-modal-head"><div><h2 id="asset-detail-title">Unit Details</h2><p id="asset-detail-subtitle">Informasi unit dan riwayat pergerakan.</p></div><button type="button" class="wms-asset-icon-btn" data-asset-close="detail" aria-label="Close">×</button></div>
             <div id="asset-detail-content"><div class="wms-asset-loading">Memuat detail unit...</div></div>
-            <div class="wms-asset-modal-actions"><button type="button" class="wms-asset-btn secondary" data-asset-close="detail">Close</button><button type="button" class="wms-asset-btn secondary" id="asset-print-current-label" disabled>Print QR Label</button><button type="button" class="wms-asset-btn primary" id="asset-detail-move" disabled>Record Movement</button></div>
+            <div class="wms-asset-modal-actions"><button type="button" class="wms-asset-btn secondary" data-asset-close="detail">Tutup</button><button type="button" class="wms-asset-btn secondary" id="asset-print-current-label" disabled>Print QR Label</button><button type="button" class="wms-asset-btn primary" id="asset-detail-move" disabled>Record Movement</button></div>
           </div>
         </div>
 
@@ -4648,15 +4648,15 @@
               <div class="wms-asset-form-grid single">
                 <label class="wms-asset-field"><span>Movement Type *</span><select id="asset-movement-type" required></select></label>
                 <label class="wms-asset-field" id="asset-movement-location-wrap"><span id="asset-movement-location-label">Destination Location</span><select id="asset-movement-location"></select></label>
-                <label class="wms-asset-field hidden" id="asset-movement-custodian-wrap"><span>Custodian</span><select id="asset-movement-custodian"></select></label>
+                <label class="wms-asset-field hidden" id="asset-movement-custodian-wrap"><span>Pemegang</span><select id="asset-movement-custodian"></select></label>
                 <label class="wms-asset-field hidden" id="asset-movement-status-wrap"><span>New Unit Status *</span><select id="asset-movement-status"></select></label>
                 <label class="wms-asset-field hidden" id="asset-movement-condition-wrap"><span>New Condition *</span><input type="text" id="asset-movement-condition" maxlength="60" placeholder="Contoh: GOOD / DAMAGED"></label>
                 <label class="wms-asset-field"><span>Received By</span><select id="asset-movement-received-by"></select></label>
-                <label class="wms-asset-field"><span>Reference No.</span><input type="text" id="asset-movement-reference" maxlength="100"></label>
+                <label class="wms-asset-field"><span>No. Referensi</span><input type="text" id="asset-movement-reference" maxlength="100"></label>
                 <label class="wms-asset-field full"><span>Movement Reason *</span><input type="text" id="asset-movement-reason" maxlength="250" required placeholder="Alasan perubahan unit"></label>
-                <label class="wms-asset-field full"><span>Notes</span><textarea id="asset-movement-notes" rows="2" maxlength="1000"></textarea></label>
+                <label class="wms-asset-field full"><span>Catatan</span><textarea id="asset-movement-notes" rows="2" maxlength="1000"></textarea></label>
               </div>
-              <div class="wms-asset-modal-actions"><button type="button" class="wms-asset-btn secondary" data-asset-close="movement">Cancel</button><button type="submit" class="wms-asset-btn primary" id="asset-movement-submit">Save Movement</button></div>
+              <div class="wms-asset-modal-actions"><button type="button" class="wms-asset-btn secondary" data-asset-close="movement">Batal</button><button type="submit" class="wms-asset-btn primary" id="asset-movement-submit">Simpan Pergerakan</button></div>
             </form>
           </div>
         </div>
@@ -4916,13 +4916,13 @@
     const refresh = document.getElementById("asset-refresh");
     if (loading) loading.classList.remove("hidden");
     if (error) { error.classList.add("hidden"); error.textContent = ""; }
-    if (refresh) { refresh.disabled = true; refresh.textContent = "Loading..."; }
+    if (refresh) { refresh.disabled = true; refresh.textContent = "Memuat..."; }
 
     google.script.run
       .withSuccessHandler(function(result) {
         if (requestId !== assetUiState.loadingRequestId || currentPage !== "assets") return;
         if (loading) loading.classList.add("hidden");
-        if (refresh) { refresh.disabled = false; refresh.textContent = "↻ Refresh"; }
+        if (refresh) { refresh.disabled = false; refresh.textContent = "↻ Muat Ulang"; }
         if (!result || !result.ok) {
           showAssetError("Respons Asset Management tidak valid.");
           return;
@@ -4939,7 +4939,7 @@
       .withFailureHandler(function(errorValue) {
         if (requestId !== assetUiState.loadingRequestId || currentPage !== "assets") return;
         if (loading) loading.classList.add("hidden");
-        if (refresh) { refresh.disabled = false; refresh.textContent = "↻ Refresh"; }
+        if (refresh) { refresh.disabled = false; refresh.textContent = "↻ Muat Ulang"; }
         showAssetError(getAppErrorMessage(errorValue));
       })
       .getIndividualUnitCatalog();
@@ -5086,7 +5086,7 @@
       appendTextCell(row, unit.condition_status || "-");
 
       const actionCell = document.createElement("td");
-      const button = document.createElement("button"); button.type = "button"; button.className = "wms-asset-row-btn"; button.textContent = "Details";
+      const button = document.createElement("button"); button.type = "button"; button.className = "wms-asset-row-btn"; button.textContent = "Detail";
       button.addEventListener("click", function() { openAssetUnitDetails(unit.unit_id); });
       actionCell.appendChild(button); row.appendChild(actionCell);
       body.appendChild(row);
@@ -5359,7 +5359,7 @@
     populateAssetSelect("asset-receive-item", items, "item_id", function(row) { return [row.item_code, row.item_name].filter(Boolean).join(" · "); }, "-- Select Individual Item --");
     document.getElementById("asset-receive-item").disabled = false;
     populateAssetSelect("asset-receive-location", locations, "location_id", function(row) { return [row.location_code, row.location_name].filter(Boolean).join(" · "); }, "-- Select Receiving Location --");
-    populateAssetSelect("asset-receive-person", assetUiState.catalog.persons || [], "person_id", function(row) { return [row.employee_id, row.person_name, row.department_name].filter(Boolean).join(" · "); }, "-- Optional --");
+    populateAssetSelect("asset-receive-person", assetUiState.catalog.persons || [], "person_id", function(row) { return [row.employee_id, row.person_name, row.department_name].filter(Boolean).join(" · "); }, "-- Opsional --");
     document.getElementById("asset-acquisition-date").value = getTodayIsoDate();
     document.getElementById("asset-warranty-expiry").value = "";
     document.getElementById("asset-acquisition-cost").value = "";
@@ -5415,8 +5415,8 @@
     assetUiState.receivingRows.forEach(function(unit, index) {
       const row = document.createElement("div"); row.className = "wms-asset-unit-row";
       const number = document.createElement("span"); number.className = "row-no"; number.textContent = String(index + 1).padStart(2, "0"); row.appendChild(number);
-      const serial = document.createElement("input"); serial.type = "text"; serial.placeholder = serialRequired ? "Serial Number *" : "Serial Number"; serial.required = serialRequired; serial.maxLength = 120; serial.value = unit.serial_number; serial.setAttribute("aria-label", "Serial Number " + (index + 1)); serial.addEventListener("input", function() { unit.serial_number = serial.value; }); row.appendChild(serial);
-      const tag = document.createElement("input"); tag.type = "text"; tag.placeholder = "Asset Tag"; tag.maxLength = 120; tag.value = unit.asset_tag; tag.setAttribute("aria-label", "Asset Tag " + (index + 1)); tag.addEventListener("input", function() { unit.asset_tag = tag.value; }); row.appendChild(tag);
+      const serial = document.createElement("input"); serial.type = "text"; serial.placeholder = serialRequired ? "Serial Number *" : "Nomor Seri"; serial.required = serialRequired; serial.maxLength = 120; serial.value = unit.serial_number; serial.setAttribute("aria-label", "Serial Number " + (index + 1)); serial.addEventListener("input", function() { unit.serial_number = serial.value; }); row.appendChild(serial);
+      const tag = document.createElement("input"); tag.type = "text"; tag.placeholder = "Tag Aset"; tag.maxLength = 120; tag.value = unit.asset_tag; tag.setAttribute("aria-label", "Asset Tag " + (index + 1)); tag.addEventListener("input", function() { unit.asset_tag = tag.value; }); row.appendChild(tag);
       const notes = document.createElement("input"); notes.className = "unit-notes"; notes.type = "text"; notes.placeholder = "Unit notes"; notes.maxLength = 500; notes.value = unit.notes; notes.setAttribute("aria-label", "Unit notes " + (index + 1)); notes.addEventListener("input", function() { unit.notes = notes.value; }); row.appendChild(notes);
       const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "×"; remove.title = "Remove unit row"; remove.disabled = assetUiState.receivingRows.length <= 1; remove.addEventListener("click", function() { assetUiState.receivingRows = assetUiState.receivingRows.filter(function(entry) { return entry.id !== unit.id; }); renderAssetReceivingRows(); }); row.appendChild(remove);
       container.appendChild(row);
@@ -5458,7 +5458,7 @@
   function setAssetReceivingBusy(busy) {
     assetUiState.isReceiving = busy;
     const button = document.getElementById("asset-receive-submit");
-    if (button) { button.disabled = busy; button.textContent = busy ? "Receiving..." : "Receive & Register Units"; }
+    if (button) { button.disabled = busy; button.textContent = busy ? "Menerima..." : "Terima & Daftarkan Unit"; }
     document.querySelectorAll('[data-asset-close="receive"]').forEach(function(el) { el.disabled = busy; });
   }
 
@@ -5642,8 +5642,8 @@
     html += '<code id="asset-qr-token-value">WMSUNIT:' + escapeAssetHtml(unit.qr_token || "-") + '</code>';
     html += '<div class="wms-asset-qr-actions"><button type="button" class="wms-asset-btn secondary small" id="asset-copy-qr-token">Copy QR Content</button></div></div></div>';
     html += '<div class="wms-asset-section-title">Movement History · ' + (result.movements || []).length + ' records</div>';
-    html += '<div class="wms-asset-history-wrap"><table class="wms-asset-history"><thead><tr><th>Moved At</th><th>Movement No.</th><th>Type</th><th>From</th><th>To</th><th>Status</th><th>Reason</th></tr></thead><tbody id="asset-detail-history-body"></tbody></table></div>';
-    if (unit.notes) html += '<div class="wms-asset-section-title">Notes</div><div class="wms-asset-current-unit">' + escapeAssetHtml(unit.notes) + '</div>';
+    html += '<div class="wms-asset-history-wrap"><table class="wms-asset-history"><thead><tr><th>Waktu Pindah</th><th>No. Pergerakan</th><th>Jenis</th><th>Dari</th><th>Ke</th><th>Status</th><th>Alasan</th></tr></thead><tbody id="asset-detail-history-body"></tbody></table></div>';
+    if (unit.notes) html += '<div class="wms-asset-section-title">Catatan</div><div class="wms-asset-current-unit">' + escapeAssetHtml(unit.notes) + '</div>';
     content.innerHTML = html;
     const copy = document.getElementById("asset-copy-qr-token");
     if (copy) copy.addEventListener("click", function() { copyAssetText("WMSUNIT:" + (unit.qr_token || "")); });
@@ -5668,14 +5668,14 @@
       IN_REPAIR: ["RETURN", "CONDITION_CHANGE", "STATUS_CHANGE", "DISPOSAL"],
       LOST: ["RECOVERED", "DISPOSAL"]
     };
-    const labels = { TRANSFER: "Transfer Location", ASSIGN: "Assign Custodian", RETURN: "Return to Warehouse", CONDITION_CHANGE: "Change Condition", STATUS_CHANGE: "Change Status", RECOVERED: "Recover Lost Unit", DISPOSAL: "Dispose Unit" };
+    const labels = { TRANSFER: "Pindah Lokasi", ASSIGN: "Tetapkan Pemegang", RETURN: "Kembalikan ke Gudang", CONDITION_CHANGE: "Ubah Kondisi", STATUS_CHANGE: "Ubah Status", RECOVERED: "Temukan Unit Hilang", DISPOSAL: "Musnahkan Unit" };
     const select = document.getElementById("asset-movement-type");
     select.replaceChildren();
     (typesByStatus[unit.unit_status] || []).forEach(function(type) { const option = document.createElement("option"); option.value = type; option.textContent = labels[type]; select.appendChild(option); });
-    populateAssetSelect("asset-movement-location", assetUiState.catalog.locations || [], "location_id", function(row) { return [row.location_code, row.location_name].filter(Boolean).join(" · "); }, "-- Select Location --");
-    populateAssetSelect("asset-movement-custodian", assetUiState.catalog.persons || [], "person_id", function(row) { return [row.employee_id, row.person_name, row.department_name].filter(Boolean).join(" · "); }, "-- Select Custodian --");
-    populateAssetSelect("asset-movement-received-by", assetUiState.catalog.persons || [], "person_id", function(row) { return [row.employee_id, row.person_name].filter(Boolean).join(" · "); }, "-- Optional --");
-    populateAssetSelect("asset-movement-status", assetUiState.catalog.unitStatuses.map(function(status) { return { value: status, label: assetStatusLabels[status] || status }; }), "value", function(row) { return row.label; }, "-- Select Status --");
+    populateAssetSelect("asset-movement-location", assetUiState.catalog.locations || [], "location_id", function(row) { return [row.location_code, row.location_name].filter(Boolean).join(" · "); }, "-- Pilih Lokasi --");
+    populateAssetSelect("asset-movement-custodian", assetUiState.catalog.persons || [], "person_id", function(row) { return [row.employee_id, row.person_name, row.department_name].filter(Boolean).join(" · "); }, "-- Pilih Pemegang --");
+    populateAssetSelect("asset-movement-received-by", assetUiState.catalog.persons || [], "person_id", function(row) { return [row.employee_id, row.person_name].filter(Boolean).join(" · "); }, "-- Opsional --");
+    populateAssetSelect("asset-movement-status", assetUiState.catalog.unitStatuses.map(function(status) { return { value: status, label: assetStatusLabels[status] || status }; }), "value", function(row) { return row.label; }, "-- Pilih Status --");
     document.getElementById("asset-movement-status").value = "IN_REPAIR";
     document.getElementById("asset-movement-location").value = "";
     document.getElementById("asset-movement-custodian").value = "";
@@ -5762,7 +5762,7 @@
   function setAssetMovementBusy(busy) {
     assetUiState.isMoving = busy;
     const button = document.getElementById("asset-movement-submit");
-    if (button) { button.disabled = busy; button.textContent = busy ? "Saving..." : "Save Movement"; }
+    if (button) { button.disabled = busy; button.textContent = busy ? "Menyimpan..." : "Simpan Pergerakan"; }
     document.querySelectorAll('[data-asset-close="movement"]').forEach(function(el) { el.disabled = busy; });
   }
 
